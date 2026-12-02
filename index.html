@@ -88,7 +88,7 @@ input.tm{width:110px}
 </head>
 <body>
 <header>
-  <h1 id="title">マラソン周回計測</h1>
+  <h1><span id="title">マラソン周回計測</span> <span id="offline" class="chip" style="font-weight:400;vertical-align:middle"></span></h1>
   <div id="clock" class="idle">0:00:00.0</div>
   <div class="row">
     <button class="b p" id="startBtn">スタート</button>
@@ -808,9 +808,22 @@ document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState=
 // 既存の出場選手を名簿へ取り込み（旧バージョンからの移行）
 S.runners.forEach(r=>{ if(r.name && !rosterGet(r.name)) rosterUpsert(r); });
 
+// オフライン対応の状態表示
+async function checkOffline(){
+  const el = $('offline');
+  if(!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)){ el.textContent = ''; el.style.display = 'none'; return; }
+  try{
+    const ok = navigator.serviceWorker.controller && await caches.match('./index.html', {ignoreSearch:true, ignoreVary:true});
+    el.textContent = ok ? '✓ オフライン可' : 'オフライン準備中…';
+    el.className = 'chip' + (ok ? ' fin' : '');
+    if(!ok) setTimeout(checkOffline, 2000);
+  }catch(e){ el.textContent = 'オフライン不可'; }
+}
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange', checkOffline);
 }
+checkOffline();
 // ブラウザに保存領域の永続化を依頼（自動削除されにくくする）
 try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
 
