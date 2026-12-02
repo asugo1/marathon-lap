@@ -15,104 +15,161 @@
 <style>
 :root{
   --bg:#f5f6f8;--panel:#fff;--text:#1b1f24;--muted:#6b7280;--line:#dde1e6;
-  --accent:#1f6feb;--accent-text:#fff;--ok:#1a7f37;--ok-bg:#dcf5e3;--warn:#b35900;--danger:#c62828;
+  --accent:#1f6feb;--accent-text:#fff;--accent-bg:#e7efff;--ok:#1a7f37;--ok-bg:#dcf5e3;--warn:#b35900;--danger:#c62828;
   --tile:#fff;--tile-fin:#dcf5e3;
 }
 @media (prefers-color-scheme: dark){
   :root{--bg:#0f1216;--panel:#181c22;--text:#e6e8eb;--muted:#9aa3ad;--line:#2b313a;
-    --accent:#4c8dff;--accent-text:#0b0d10;--ok:#4cc36b;--ok-bg:#173a22;--warn:#ffb057;--danger:#ff6b6b;
+    --accent:#4c8dff;--accent-text:#0b0d10;--accent-bg:#1a2a47;--ok:#4cc36b;--ok-bg:#173a22;--warn:#ffb057;--danger:#ff6b6b;
     --tile:#1e232a;--tile-fin:#173a22;}
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:15px}
-header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:15px;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);
+  padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-height:52px}
 header h1{font-size:16px;margin:0;flex:1;min-width:140px}
-#clock{font-variant-numeric:tabular-nums;font-size:34px;font-weight:700;letter-spacing:.02em}
-#clock.idle{color:var(--muted)}
-nav{display:flex;gap:4px;padding:8px 16px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto}
-nav button{border:0;background:none;color:var(--muted);padding:8px 14px;border-radius:8px;font-size:15px;cursor:pointer;white-space:nowrap}
-nav button.on{background:var(--accent);color:var(--accent-text)}
-main{max-width:1100px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-body{-webkit-tap-highlight-color:transparent}
-section{display:none}section.on{display:block}
+#pageName{font-weight:600}
+main{max-width:1150px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+main>section{display:none}main>section.on{display:block}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
 .card h2{font-size:15px;margin:0 0 10px}
 .hrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
 .hrow h2{margin:0}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 input,textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
 textarea{width:100%;min-height:110px}
 button.b{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:8px 14px;cursor:pointer}
 button.b.p{background:var(--accent);border-color:var(--accent);color:var(--accent-text);font-weight:600}
 button.b.d{color:var(--danger);border-color:var(--danger)}
+button.b.big{font-size:18px;padding:12px 22px}
 button.b:disabled{opacity:.45;cursor:default}
+.x{border:1px solid var(--danger);background:none;color:var(--danger);cursor:pointer;font-size:14px;padding:6px 12px;border-radius:8px}
+.rs{border:1px solid var(--ok);background:none;color:var(--ok);cursor:pointer;font-size:14px;padding:6px 12px;border-radius:8px}
+.muted{color:var(--muted);font-size:13px}
+.chip{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.chip.fin{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.chip.run{background:var(--accent-bg);color:var(--accent);border-color:var(--accent)}
+.ex{color:var(--warn)}.over{color:var(--danger)}.good{color:var(--ok)}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+input.tm{width:120px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:13px;color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+tr.cancelled td{color:var(--muted)}
+tr.cancelled td.st{text-decoration:line-through}
+.detail td{background:var(--bg);white-space:normal}
+/* メニュー */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.menu-grid button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;font-size:19px;font-weight:700}
+.menu-grid button:active{transform:scale(.98)}
+.menu-grid .ic{font-size:34px}
+.menu-grid small{font-size:13px;color:var(--muted);font-weight:400}
+/* 計測 */
+.hc{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:8px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;min-width:96px}
+.hc small{font-size:12px;color:var(--muted)}
+.hc.on{border-color:var(--accent);background:var(--accent-bg);box-shadow:inset 0 0 0 1px var(--accent)}
+.clock{font-variant-numeric:tabular-nums;font-size:44px;font-weight:700;letter-spacing:.02em}
+.clock.idle{color:var(--muted)}
 #bibInput{font-size:28px;width:160px;font-variant-numeric:tabular-nums;text-align:center}
 #lapBtn{font-size:20px;padding:12px 22px}
 #msg{margin-top:10px;padding:10px 12px;border-radius:8px;min-height:44px;font-size:16px;background:var(--bg)}
 #msg.ok{background:var(--ok-bg);color:var(--ok);font-weight:600}
 #msg.err{color:var(--danger);font-weight:600}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
 .tile{background:var(--tile);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:left;cursor:pointer;color:var(--text);font:inherit;user-select:none;-webkit-user-select:none}
 .tile:active{transform:scale(.97)}
-.tile .bib{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
-.tile .nm{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile .lp{font-size:14px;margin-top:4px;font-variant-numeric:tabular-nums}
-.tile .tg{font-size:12px;margin-top:2px;font-variant-numeric:tabular-nums}
+.tile .th{display:flex;gap:8px;align-items:center}
+.tile .bib{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.tile .nm{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100px}
+.tile .lp{font-size:14px;margin-top:6px;font-variant-numeric:tabular-nums;font-weight:600}
+.tile .sm{font-size:12px;margin-top:2px;font-variant-numeric:tabular-nums}
 .tile.fin{background:var(--tile-fin);border-color:var(--ok)}
 .tile.flash{outline:3px solid var(--accent)}
 .bar{height:5px;background:var(--line);border-radius:3px;margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--accent)}
 .tile.fin .bar i{background:var(--ok)}
-.ex{color:var(--warn)}
-.over{color:var(--danger)}
-.good{color:var(--ok)}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-th{font-size:13px;color:var(--muted);font-weight:600}
-.tw{overflow-x:auto}
-.muted{color:var(--muted);font-size:13px}
-.x{border:1px solid var(--danger);background:none;color:var(--danger);cursor:pointer;font-size:14px;padding:6px 12px;border-radius:8px}
-.rs{border:1px solid var(--ok);background:none;color:var(--ok);cursor:pointer;font-size:14px;padding:6px 12px;border-radius:8px}
-.detail td{background:var(--bg);white-space:normal}
-.chip{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:var(--bg);border:1px solid var(--line)}
-.chip.fin{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
-label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
-input.tm{width:110px}
+.av{border-radius:50%;object-fit:cover;flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-bg);color:var(--accent);font-weight:700;overflow:hidden}
+/* 名簿 */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start}
+@media (max-width:760px){.split{grid-template-columns:1fr}}
+.plist{max-height:65vh;overflow-y:auto;margin:0 -6px}
+.pi{display:flex;gap:10px;align-items:center;padding:8px 6px;border-radius:8px;cursor:pointer;border-bottom:1px solid var(--line)}
+.pi.sel{background:var(--accent-bg)}
+.pi .pm{flex:1;min-width:0}
+.pi .pm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pDetail{position:sticky;top:70px}
+.form{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.entrybox{background:var(--bg);border-radius:10px;padding:10px;margin:10px 0}
+details.card summary{cursor:pointer;font-weight:600}
+/* モーダル */
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
 #modal.on{display:flex}
-#modal .box{background:var(--panel);border-radius:12px;padding:18px;max-width:420px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#modal .box{background:var(--panel);border-radius:12px;padding:18px;max-width:440px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 #modal p{white-space:pre-wrap;margin:0 0 16px;font-size:16px;line-height:1.5}
 #modal .row{justify-content:flex-end}
-@media (max-width:600px){#clock{font-size:28px}#bibInput{width:120px}}
+/* 印刷（PDF） */
+#print{display:none}
+@media print{
+  body{background:#fff;color:#000}
+  header,main,#modal{display:none !important}
+  #print{display:block;font-size:10.5pt;color:#000}
+  #print h1{font-size:16pt;margin:0 0 4pt}
+  #print h2{font-size:13pt;margin:12pt 0 4pt}
+  #print .pm{font-size:9.5pt;margin-bottom:6pt}
+  #print table{border-collapse:collapse;width:100%;margin-bottom:8pt}
+  #print th,#print td{border:1px solid #888;padding:2.5pt 5pt;white-space:nowrap;color:#000}
+  #print th{background:#eee;font-size:9.5pt}
+  #print tr{break-inside:avoid}
+  #print .lapd td{font-size:8.5pt;white-space:normal;color:#333}
+  @page{size:A4;margin:12mm}
+}
+@media (max-width:600px){.clock{font-size:34px}#bibInput{width:120px}}
 </style>
 </head>
 <body>
 <header>
-  <h1><span id="title">マラソン周回計測</span> <span id="offline" class="chip" style="font-weight:400;vertical-align:middle"></span></h1>
-  <div id="clock" class="idle">0:00:00.0</div>
-  <div class="row">
-    <button class="b p" id="startBtn">スタート</button>
-    <button class="b" id="stopBtn">計測終了</button>
-  </div>
+  <button class="b" id="menuBtn">☰ メニュー</button>
+  <span id="pageName"></span>
+  <h1><span id="title"></span> <span id="offline" class="chip" style="font-weight:400;vertical-align:middle"></span></h1>
 </header>
-<nav id="tabs">
-  <button data-t="run" class="on">計測</button>
-  <button data-t="runners">選手</button>
-  <button data-t="result">記録・順位</button>
-  <button data-t="hist">履歴</button>
-  <button data-t="setup">設定</button>
-</nav>
 <main>
+  <!-- メニュー -->
+  <section id="p-menu" class="on">
+    <div class="card">
+      <div class="muted">現在の大会</div>
+      <div id="menuRace" style="font-size:22px;font-weight:700;margin:4px 0"></div>
+      <div id="menuInfo" class="muted"></div>
+    </div>
+    <div class="menu-grid">
+      <button data-go="measure"><span class="ic">⏱</span>計測<small>出走組を選んで周回を記録</small></button>
+      <button data-go="people"><span class="ic">👥</span>名簿・出場選手<small>写真・学年・組・個人の目標</small></button>
+      <button data-go="heats"><span class="ic">🏃</span>出走組<small>1組・2組…の作成と割り当て</small></button>
+      <button data-go="results"><span class="ic">📊</span>結果・出力<small>順位表・PDF・Excel</small></button>
+      <button data-go="races"><span class="ic">🗂</span>大会一覧<small>過去の記録・新しい大会</small></button>
+      <button data-go="settings"><span class="ic">⚙</span>大会設定<small>大会名・日時・目標・バックアップ</small></button>
+    </div>
+  </section>
+
   <!-- 計測 -->
-  <section id="run" class="on">
+  <section id="p-measure">
+    <div class="card">
+      <div class="row" id="heatChips"></div>
+      <div class="row" style="justify-content:space-between;margin-top:10px">
+        <div id="clock" class="clock idle">0:00:00.0</div>
+        <div class="row"><button class="b p big" id="startBtn">スタート</button><button class="b" id="stopBtn">計測終了</button></div>
+      </div>
+    </div>
     <div class="card">
       <div class="row">
         <input id="bibInput" inputmode="numeric" placeholder="ゼッケン" autocomplete="off">
-        <button class="b p" id="lapBtn">周回記録 (Enter)</button>
+        <button class="b p" id="lapBtn">周回記録</button>
         <button class="b d" id="undoBtn">↩ 直前を取消</button>
         <button class="b" id="restoreBtn">⟲ 復活</button>
       </div>
-      <div id="msg">スタート後、ゼッケン番号を入力して Enter、または下の選手ボタンをタップで周回を記録します。</div>
+      <div id="msg">出走組を選んで「スタート」を押し、ゼッケンを入力するか選手ボタンをタップして周回を記録します。</div>
     </div>
     <div class="card">
       <div class="hrow">
@@ -121,129 +178,144 @@ input.tm{width:110px}
           <select id="sortSel">
             <option value="next">次の通過予想順</option>
             <option value="prev">前回タイム順（速い順）</option>
+            <option value="gc">学年・組順</option>
             <option value="bib">ゼッケン順</option>
           </select>
         </label>
       </div>
       <div class="tiles" id="tiles"></div>
-      <p class="muted" id="noRunners">選手が未登録です。「選手」タブで登録してください。</p>
+      <p class="muted" id="noRunners">この出走組に選手がいません。「名簿・出場選手」または「出走組」で登録してください。</p>
     </div>
     <div class="card">
       <h2>直近の記録</h2>
-      <div class="tw"><table><thead><tr><th>時刻</th><th>ゼッケン</th><th>氏名</th><th>周回</th><th>経過</th><th>ラップ</th><th></th></tr></thead><tbody id="log"></tbody></table></div>
-    </div>
-    <div class="card">
-      <h2>取り消した記録</h2>
-      <div class="tw"><table><thead><tr><th>記録時刻</th><th>ゼッケン</th><th>氏名</th><th>取消時刻</th><th></th></tr></thead><tbody id="trash"></tbody></table></div>
+      <div class="tw"><table><thead><tr><th>時刻</th><th>ゼッケン</th><th>氏名</th><th>周回</th><th>経過</th><th>ラップ</th><th>1周目標比</th><th></th></tr></thead><tbody id="log"></tbody></table></div>
     </div>
   </section>
 
-  <!-- 選手 -->
-  <section id="runners">
+  <!-- 名簿 -->
+  <section id="p-people">
     <div class="card">
-      <h2>選手を追加</h2>
       <div class="row">
-        <input id="addBib" placeholder="ゼッケン" style="width:100px">
-        <input id="addName" placeholder="氏名（名簿から選択可）" list="rosterNames" style="flex:1;min-width:150px">
-        <input id="addTarget" class="tm" placeholder="目標 3:30">
-        <button class="b p" id="addBtn">追加</button>
+        <input id="pSearch" placeholder="名前・ゼッケンで検索" style="width:170px">
+        <select id="pGrade"></select>
+        <select id="pCls"></select>
+        <label class="row muted"><input type="checkbox" id="pOnly"> 出場のみ</label>
+        <button class="b p" id="pNew">＋ 新しい人</button>
+        <button class="b" id="pAll">表示中の全員を出場</button>
       </div>
-      <datalist id="rosterNames"></datalist>
-      <p class="muted">目標タイムは「時:分」または「時:分:秒」（例 3:30 → 3時間30分、0:45:00 → 45分）。空欄なら大会共通の目標を使います。</p>
+      <p class="muted" style="margin-bottom:0">名前をタップすると右（下）に内容が表示されます。チェックを入れると今の大会に出場登録されます。</p>
+    </div>
+    <div class="split">
+      <div class="card"><h2>名簿一覧 <span class="muted" id="pCount"></span></h2><div class="plist" id="pList"></div></div>
+      <div class="card" id="pDetail"></div>
+    </div>
+    <details class="card">
+      <summary>一括登録（Excel から貼り付け）</summary>
+      <p class="muted">1行に1人：「氏名,学年,組,ゼッケン,目標周回数,ゴール目標,1周目標」。氏名以外は省略可。タブ区切り（Excelのコピー）も可。同じ氏名・学年・組の人は上書きします。</p>
+      <textarea id="bulk" placeholder="山田 太郎,3,1,12,5,0:20,4:00&#10;佐藤 花子,3,2,15"></textarea>
+      <div class="row" style="margin-top:8px">
+        <label class="row muted"><input type="checkbox" id="bulkEntry" checked> 登録した人を今の大会に出場させる</label>
+        <button class="b p" id="bulkBtn">一括登録</button>
+      </div>
+    </details>
+  </section>
+
+  <!-- 出走組 -->
+  <section id="p-heats">
+    <div class="card">
+      <h2>出走組</h2>
+      <div id="heatList"></div>
+      <button class="b" id="addHeatBtn" style="margin-top:8px">＋ 出走組を追加</button>
     </div>
     <div class="card">
       <div class="hrow">
-        <h2>名簿から読み込む <span class="muted" id="rosterCount"></span></h2>
-        <div class="row">
-          <input id="rosterSearch" placeholder="名前・ゼッケンで検索" style="width:180px">
-          <button class="b" id="rosterAll">全選択</button>
-          <button class="b p" id="rosterAdd">選択した人を追加</button>
-        </div>
+        <h2>出場選手の割り当て <span class="muted" id="aCount"></span></h2>
+        <div class="row">選択した人を <select id="moveHeatSel"></select> へ <button class="b p" id="moveHeatBtn">移動</button></div>
       </div>
-      <p class="muted">一度登録した選手は自動的に名簿に残ります。ゼッケンは今回の番号に書き換えてから追加できます。</p>
-      <div class="tw"><table><thead><tr><th></th><th>ゼッケン</th><th>氏名</th><th>前回記録</th><th>目標</th><th></th></tr></thead><tbody id="rosterList"></tbody></table></div>
-    </div>
-    <div class="card">
-      <h2>今回の出場選手 <span class="muted" id="runnerCount"></span></h2>
-      <div class="tw"><table><thead><tr><th>ゼッケン</th><th>氏名</th><th>目標タイム</th><th>周回</th><th></th></tr></thead><tbody id="runnerList"></tbody></table></div>
-    </div>
-    <div class="card">
-      <h2>一括登録</h2>
-      <p class="muted">1行に1人、「ゼッケン,氏名,目標タイム」（目標は省略可。Excel からのコピー＝タブ区切りも可）。既存のゼッケンは上書きします。</p>
-      <textarea id="bulk" placeholder="1,山田 太郎,3:30&#10;2,佐藤 花子"></textarea>
-      <div class="row" style="margin-top:8px"><button class="b p" id="bulkBtn">一括登録</button></div>
+      <div class="tw"><table><thead><tr><th><input type="checkbox" id="aAll"></th><th>出走組</th><th>ゼッケン</th><th>学年・組</th><th>氏名</th><th>記録</th></tr></thead><tbody id="assign"></tbody></table></div>
     </div>
   </section>
 
-  <!-- 記録 -->
-  <section id="result">
+  <!-- 結果 -->
+  <section id="p-results">
     <div class="card">
-      <div class="row">
-        <button class="b" id="csvBtn">順位表CSV</button>
-        <button class="b" id="csvLapBtn">全ラップCSV</button>
-        <button class="b" id="printBtn">印刷</button>
+      <div class="row" style="align-items:flex-end">
+        <label class="f">出走組<select id="resHeat"></select></label>
+        <label class="f">ファイル名<input id="fileName" style="min-width:260px"></label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="b p" id="pdfBtn">PDFで出力</button>
+        <button class="b p" id="xlsxBtn">Excelで出力</button>
+        <label class="row muted"><input type="checkbox" id="withLaps"> PDFに各周のラップを含める</label>
+      </div>
+      <p class="muted">PDF：印刷画面が開きます。iPad では印刷画面で共有ボタン →「"ファイル"に保存」、パソコンでは送信先を「PDFに保存」にしてください。Excel：共有メニューから保存先を選べます。</p>
+    </div>
+    <div id="resTables"></div>
+  </section>
+
+  <!-- 大会一覧 -->
+  <section id="p-races">
+    <div class="card">
+      <h2>新しい大会を作成</h2>
+      <div class="row" style="align-items:flex-end">
+        <label class="f">大会名<input id="nrName" style="min-width:220px" placeholder="例 校内持久走大会"></label>
+        <label class="f">日時<input id="nrDate" type="datetime-local"></label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label class="row muted"><input type="checkbox" id="nrHeats" checked> 出走組を引き継ぐ</label>
+        <label class="row muted"><input type="checkbox" id="nrEntries"> 出場選手を引き継ぐ</label>
+        <button class="b p" id="nrBtn">作成</button>
       </div>
     </div>
     <div class="card">
-      <h2>順位（行をタップでラップ詳細）</h2>
-      <div class="tw"><table><thead><tr><th>順位</th><th>ゼッケン</th><th>氏名</th><th>周回</th><th>状態</th><th>記録 / 最終通過</th><th>目標</th><th>目標まで / 目標比</th><th>ベストラップ</th><th>平均ペース</th></tr></thead><tbody id="rank"></tbody></table></div>
+      <h2>大会一覧 <span class="muted">（記録はすべてこの端末に保存されています）</span></h2>
+      <div class="tw"><table><thead><tr><th>日時</th><th>大会名</th><th>出走組</th><th>人数</th><th>記録数</th><th></th></tr></thead><tbody id="raceList"></tbody></table></div>
     </div>
   </section>
 
-  <!-- 履歴 -->
-  <section id="hist">
+  <!-- 大会設定 -->
+  <section id="p-settings">
     <div class="card">
-      <h2>現在の大会を保存</h2>
-      <p class="muted">現在の大会データ（設定・選手・全記録）を履歴に保存します。選手の前回記録も名簿に反映されます。</p>
-      <button class="b p" id="archiveBtn">履歴に保存</button>
-    </div>
-    <div class="card">
-      <h2>保存済みの大会</h2>
-      <div class="tw"><table><thead><tr><th>保存日時</th><th>大会名</th><th>選手数</th><th></th></tr></thead><tbody id="histList"></tbody></table></div>
-    </div>
-  </section>
-
-  <!-- 設定 -->
-  <section id="setup">
-    <div class="card">
-      <h2>大会設定</h2>
+      <h2>この大会の設定</h2>
       <div class="row" style="align-items:flex-end">
         <label class="f">大会名<input id="cfgName" style="min-width:220px"></label>
-        <label class="f">周回数（ゴール予定）<input id="cfgLaps" type="number" min="1" style="width:110px"></label>
-        <label class="f">1周の距離 (km)<input id="cfgKm" type="number" min="0" step="0.001" style="width:120px"></label>
-        <label class="f">共通の目標タイム<input id="cfgTarget" class="tm" placeholder="例 4:00"></label>
-        <label class="f">重複警告（秒）<input id="cfgDup" type="number" min="0" style="width:110px"></label>
+        <label class="f">日時<input id="cfgDate" type="datetime-local"></label>
       </div>
-      <p class="muted">共通の目標タイム：選手個別の目標が空欄の場合に使います（空欄なら目標なし）。</p>
-      <p class="muted">重複警告：同じ選手の前回記録からこの秒数以内に再度記録しようとすると確認が出ます（誤タップ防止）。</p>
-      <p class="muted" id="totalKm"></p>
+      <div class="row" style="align-items:flex-end;margin-top:10px">
+        <label class="f">目標周回数（既定）<input id="cfgLaps" type="number" min="1" style="width:120px"></label>
+        <label class="f">1周の距離 (km)<input id="cfgKm" type="number" min="0" step="0.001" style="width:120px"></label>
+        <label class="f">ゴール目標（既定）<input id="cfgGoal" class="tm" placeholder="時:分 例 0:20"></label>
+        <label class="f">1周の目標（既定）<input id="cfgLap" class="tm" placeholder="分:秒 例 4:00"></label>
+        <label class="f">重複警告（秒）<input id="cfgDup" type="number" min="0" style="width:100px"></label>
+      </div>
+      <p class="muted">「既定」は、名簿で個人の目標が空欄の人に使います。1周の目標が空欄でゴール目標がある場合は「ゴール目標÷目標周回数」を1周の目標にします。<br>
+      重複警告：同じ選手をこの秒数以内に続けて記録しようとすると確認が出ます。</p>
     </div>
     <div class="card">
       <h2>バックアップ</h2>
-      <p class="muted">データはこの端末内に自動保存されます。念のため定期的にファイルへ書き出してください（名簿も含まれます）。iPad では共有メニューから「"ファイル"に保存」を選んでください。</p>
+      <p class="muted">名簿（写真を含む）と全大会の記録を1つのファイルに保存・復元します。</p>
       <div class="row">
-        <button class="b" id="exportBtn">JSON書き出し</button>
-        <label class="b" style="display:inline-block;cursor:pointer">JSON読み込み<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+        <button class="b" id="exportBtn">バックアップを書き出す</button>
+        <label class="b" style="display:inline-block;cursor:pointer">バックアップから復元<input type="file" id="importFile" accept=".json,application/json" hidden></label>
       </div>
     </div>
     <div class="card">
-      <h2>リセット</h2>
-      <div class="row">
-        <button class="b d" id="clearLapsBtn">計測記録だけ消去（選手は残す）</button>
-        <button class="b d" id="resetBtn">新しい大会を始める（名簿は残る）</button>
-      </div>
+      <h2>消去</h2>
+      <button class="b d" id="clearRaceBtn">この大会の計測記録をすべて消去</button>
     </div>
   </section>
 </main>
 
+<div id="print"></div>
+<input type="file" id="photoFile" accept="image/*" hidden>
 <div id="modal"><div class="box"><p id="mText"></p><div class="row"><button class="b" id="mNo">キャンセル</button><button class="b p" id="mYes">OK</button></div></div></div>
 
 <script>
 (() => {
-const KEY = 'marathonLap.v1', HKEY = 'marathonLap.history.v1', RKEY = 'marathonLap.roster.v1', UKEY = 'marathonLap.ui.v1';
+const DBKEY = 'marathonLap.db.v2', UKEY = 'marathonLap.ui.v2';
 const $ = id => document.getElementById(id);
 
-// 画面内の確認ダイアログ（ブラウザ標準ダイアログが使えない環境でも動作）
+// ---------- 画面内の確認ダイアログ ----------
 function ask(text, onlyOk=false){
   return new Promise(res=>{
     $('mText').textContent = text; $('mNo').style.display = onlyOk ? 'none' : '';
@@ -256,128 +328,165 @@ function ask(text, onlyOk=false){
 }
 const info = text => ask(text, true);
 
-// ---------- データ ----------
-function newState(){
-  return {race:{name:'', totalLaps:10, lapKm:4.2195, dupSec:10, targetMs:null, startAt:null, endAt:null}, runners:[], laps:[], trash:[]};
-}
-function validState(d){ return d && d.race && Array.isArray(d.runners) && Array.isArray(d.laps); }
-function normalize(d){
-  const n = newState(); if(!validState(d)) return n;
-  d.race = {...n.race, ...d.race};
-  if(!Array.isArray(d.trash)) d.trash = [];
-  d.runners.forEach(r=>{ r.bib = String(r.bib); r.name = r.name || ''; if(r.targetMs === undefined) r.targetMs = null; });
-  return d;
-}
+// ---------- 基本 ----------
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 function readLS(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } }
 function writeLS(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+const pad = n => String(n).padStart(2,'0');
+function dtLocal(ms){ const d = new Date(ms); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+function dtShow(s){ if(!s) return ''; const [d,t] = s.split('T'); return d.replace(/-/g,'/') + (t ? ' ' + t : ''); }
+function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+const bibCmp = (a,b) => String(a??'').localeCompare(String(b??''), undefined, {numeric:true});
+const gcCmp = (a,b) => bibCmp(a.grade,b.grade) || bibCmp(a.cls,b.cls);
+const gc = e => (e.grade ? e.grade+'年' : '') + (e.cls ? e.cls+'組' : '');
+const norm = (v, suffix) => String(v ?? '').trim().replace(new RegExp(suffix+'$'), '');
 
-let S = normalize(readLS(KEY));
-let R = readLS(RKEY); if(!Array.isArray(R)) R = [];          // 名簿 [{name,bib,targetMs,prev}]
-let U = Object.assign({sort:'next'}, readLS(UKEY) || {});
+function newPerson(o={}){ return Object.assign({id:uid(), name:'', grade:'', cls:'', bib:'', photo:null, targetLaps:null, goalMs:null, lapMs:null, prev:null}, o); }
+function newRace(o={}){
+  return Object.assign({id:uid(), name:'', datetime:dtLocal(Date.now()), lapKm:1, defLaps:10, defGoalMs:null, defLapMs:null, dupSec:10,
+    heats:[{id:uid(), name:'1組', startAt:null, endAt:null}], entries:[], laps:[], createdAt:Date.now()}, o);
+}
+const snap = p => ({bib:String(p.bib||''), name:p.name, grade:p.grade, cls:p.cls, targetLaps:p.targetLaps, goalMs:p.goalMs, lapMs:p.lapMs});
+
+// ---------- 旧バージョンからの移行 ----------
+function migrate(){
+  const db = {roster:[], races:[], currentRaceId:null};
+  const old = readLS('marathonLap.v1'), oldR = readLS('marathonLap.roster.v1') || [], oldH = readLS('marathonLap.history.v1') || [];
+  const byName = {};
+  const getP = (name, bib) => {
+    if(name && byName[name]) return byName[name];
+    const p = newPerson({name:name||'', bib:String(bib||'')}); db.roster.push(p); if(name) byName[name] = p; return p;
+  };
+  if(Array.isArray(oldR)) oldR.forEach(x=>{ if(!x || !x.name) return; const p = getP(x.name, x.bib); p.goalMs = x.targetMs ?? null; p.prev = x.prev || null; });
+  const conv = (st, created) => {
+    const o = st.race || {};
+    const r = newRace({name:o.name||'', datetime:dtLocal(o.startAt||created||Date.now()), defLaps:o.totalLaps||10, lapKm:o.lapKm ?? 1, dupSec:o.dupSec ?? 10, defGoalMs:o.targetMs ?? null});
+    const h = r.heats[0]; h.startAt = o.startAt || null; h.endAt = o.endAt || null;
+    const map = {};
+    (st.runners||[]).forEach(x=>{
+      const p = getP(x.name, x.bib);
+      if(x.targetMs != null && p.goalMs == null) p.goalMs = x.targetMs;
+      r.entries.push({rid:p.id, heatId:h.id, ...snap(p), bib:String(x.bib), goalMs:x.targetMs ?? p.goalMs ?? null});
+      map[x.bib] = p.id;
+    });
+    (st.laps||[]).forEach(l=>{ if(map[l.bib]) r.laps.push({id:String(l.id), rid:map[l.bib], t:l.t}); });
+    (st.trash||[]).forEach(l=>{ if(map[l.bib]) r.laps.push({id:String(l.id), rid:map[l.bib], t:l.t, cancelAt:l.delAt||Date.now()}); });
+    return r;
+  };
+  if(Array.isArray(oldH)) oldH.forEach(x=>{ if(x && x.data && x.data.race) db.races.push(conv(x.data, x.savedAt)); });
+  if(old && old.race && ((old.runners||[]).length || (old.laps||[]).length)){ const r = conv(old, Date.now()); db.races.unshift(r); db.currentRaceId = r.id; }
+  return db;
+}
+
+let DB = readLS(DBKEY);
+if(!DB || !Array.isArray(DB.races) || !Array.isArray(DB.roster)) DB = migrate();
+if(!DB.races.length){ const r = newRace(); DB.races.push(r); }
+if(!DB.races.some(r=>r.id===DB.currentRaceId)) DB.currentRaceId = DB.races[0].id;
+let U = Object.assign({sort:'next', heatId:null, resHeat:'all', withLaps:false}, readLS(UKEY) || {});
+let page = 'menu', selPerson = null, fileNameVal = null, openDetail = null;
+
 let saveWarned = false;
 function save(){
-  if(!writeLS(KEY, S) && !saveWarned){ saveWarned = true; info('ブラウザへの自動保存に失敗しました。JSON書き出しでこまめにバックアップしてください。'); }
+  if(writeLS(DBKEY, DB)){ saveWarned = false; return true; }
+  if(!saveWarned){ saveWarned = true; info('端末への保存に失敗しました（容量不足の可能性があります）。写真を減らすか、バックアップを書き出してください。'); }
+  return false;
 }
-const saveR = () => writeLS(RKEY, R);
+const saveU = () => writeLS(UKEY, U);
+save();
 
-// ---------- 名簿 ----------
-const rosterGet = name => name ? R.find(x=>x.name===name) : null;
-function rosterUpsert(r){
-  if(!r.name) return null;
-  let e = rosterGet(r.name);
-  if(!e){ e = {name:r.name, bib:r.bib, targetMs:r.targetMs ?? null, prev:null}; R.push(e); }
-  else { e.bib = r.bib; if(r.targetMs != null) e.targetMs = r.targetMs; }
-  saveR(); return e;
-}
-// 今回の記録を名簿の「前回記録」に反映
-function updateRosterFromRace(){
-  if(!S.race.startAt) return;
-  S.runners.forEach(r=>{
-    if(!r.name) return;
-    const st = stats(r.bib); if(!st.count) return;
-    const e = rosterUpsert(r);
-    const L = st.laps.slice(0, S.race.totalLaps);
-    e.prev = {date:S.race.startAt, race:S.race.name, avgLap:L.reduce((a,b)=>a+b,0)/L.length, finish:st.finish, count:st.count, totalLaps:S.race.totalLaps};
-  });
-  saveR();
-}
+const R = () => DB.races.find(r=>r.id===DB.currentRaceId);
+const P = id => DB.roster.find(p=>p.id===id);
+const E = (rid, r=R()) => r.entries.find(e=>e.rid===rid);
+const H = (id, r=R()) => r.heats.find(h=>h.id===id);
+function curHeat(){ const r = R(); let h = H(U.heatId); if(!h){ h = r.heats[0]; U.heatId = h && h.id; } return h; }
 
 // ---------- 時間 ----------
 function fmt(ms, tenth=true){
   if(ms == null || !isFinite(ms)) return '-';
   const neg = ms < 0; ms = Math.abs(ms);
   const h = Math.floor(ms/3600000), m = Math.floor(ms%3600000/60000), s = Math.floor(ms%60000/1000), d = Math.floor(ms%1000/100);
-  let out = (h ? h+':'+String(m).padStart(2,'0') : String(m)) + ':' + String(s).padStart(2,'0');
+  let out = (h ? h+':'+pad(m) : String(m)) + ':' + pad(s);
   if(tenth) out += '.' + d;
   return (neg?'-':'') + out;
 }
-function fmtH(ms){ // 目標タイム用：常に h:mm:ss
-  if(ms == null) return '';
-  const h = Math.floor(ms/3600000), m = Math.floor(ms%3600000/60000), s = Math.round(ms%60000/1000);
-  return h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-}
-function fmtClock(ms){
-  const h = Math.floor(ms/3600000), m = Math.floor(ms%3600000/60000), s = Math.floor(ms%60000/1000), d = Math.floor(ms%1000/100);
-  return h+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+d;
-}
-// "3:30"=3時間30分 / "3:30:00" / "45"=45分。空欄=null、不正=undefined
-function parseTime(str){
+function fmtH(ms){ if(ms == null) return ''; const h = Math.floor(ms/3600000), m = Math.floor(ms%3600000/60000), s = Math.round(ms%60000/1000); return h+':'+pad(m)+':'+pad(s); }
+function fmtClock(ms){ const h = Math.floor(ms/3600000), m = Math.floor(ms%3600000/60000), s = Math.floor(ms%60000/1000), d = Math.floor(ms%1000/100); return h+':'+pad(m)+':'+pad(s)+'.'+d; }
+const sgn = d => (d <= 0 ? '-' : '+') + fmt(Math.abs(d), false);
+// ゴール目標：「時:分」「時:分:秒」、数字のみ＝分
+function parseGoal(str){
   str = String(str ?? '').trim().replace(/：/g,':'); if(!str) return null;
   if(/^\d+(\.\d+)?$/.test(str)) return Math.round(parseFloat(str)*60000);
-  const p = str.split(':').map(Number);
-  if(p.some(x=>!isFinite(x) || x<0)) return undefined;
+  const p = str.split(':').map(Number); if(p.some(x=>!isFinite(x) || x<0)) return undefined;
   if(p.length===2) return (p[0]*3600 + p[1]*60)*1000;
   if(p.length===3) return (p[0]*3600 + p[1]*60 + p[2])*1000;
   return undefined;
 }
+// 1周目標：「分:秒」「時:分:秒」、数字のみ＝分
+function parseLap(str){
+  str = String(str ?? '').trim().replace(/：/g,':'); if(!str) return null;
+  if(/^\d+(\.\d+)?$/.test(str)) return Math.round(parseFloat(str)*60000);
+  const p = str.split(':').map(Number); if(p.some(x=>!isFinite(x) || x<0)) return undefined;
+  if(p.length===2) return (p[0]*60 + p[1])*1000;
+  if(p.length===3) return (p[0]*3600 + p[1]*60 + p[2])*1000;
+  return undefined;
+}
+const fmtLapT = ms => ms == null ? '' : fmt(ms, false);
 function tod(t){ return new Date(t).toLocaleTimeString('ja-JP',{hour12:false}); }
 function pace(ms, km){ if(!ms || !km) return '-'; return fmt(ms/km,false)+'/km'; }
-function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-const bibCmp = (a,b) => String(a).localeCompare(String(b), undefined, {numeric:true});
-const elapsed = () => S.race.startAt ? (S.race.endAt || Date.now()) - S.race.startAt : 0;
-const targetOf = r => r.targetMs ?? S.race.targetMs ?? null;
+const elapsedH = h => h && h.startAt ? (h.endAt || Date.now()) - h.startAt : 0;
+const heatStatus = h => !h.startAt ? '未スタート' : h.endAt ? '終了' : '計測中';
 
-// ---------- 集計 ----------
-function stats(bib){
-  const ts = S.laps.filter(l=>l.bib===bib).map(l=>l.t).sort((a,b)=>a-b);
-  const splits = ts.map(t=>t - S.race.startAt);
+// ---------- 目標・集計 ----------
+const tLaps = (e, r=R()) => e.targetLaps || r.defLaps;
+const goalOf = (e, r=R()) => e.goalMs ?? r.defGoalMs ?? null;
+function lapTgt(e, r=R()){ const v = e.lapMs ?? r.defLapMs; if(v != null) return v; const g = goalOf(e, r); return g != null ? g / tLaps(e, r) : null; }
+
+function stats(e, r=R()){
+  const h = H(e.heatId, r), st = h && h.startAt;
+  const ts = st ? r.laps.filter(l=>l.rid===e.rid && !l.cancelAt).map(l=>l.t).sort((a,b)=>a-b) : [];
+  const splits = ts.map(t=>t - st);
   const laps = splits.map((s,i)=> s - (i ? splits[i-1] : 0));
-  const total = S.race.totalLaps, count = ts.length;
-  return {count, splits, laps, finished: count >= total,
-    finish: count >= total ? splits[total-1] : null,
-    last: count ? splits[count-1] : null,
-    best: count ? Math.min(...laps) : null,
-    extra: Math.max(0, count - total)};
+  const total = tLaps(e, r), count = splits.length, lt = lapTgt(e, r), goal = goalOf(e, r);
+  const finished = count >= total;
+  const finish = finished ? splits[total-1] : null;
+  const last = count ? splits[count-1] : null;
+  const avg = count ? last / count : null;
+  const pred = finished ? finish : (count ? last + (total - count) * avg : null);
+  return {count, splits, laps, total, finished, finish, last, avg, pred, goal, lt,
+    best: count ? Math.min(...laps) : null, extra: Math.max(0, count - total),
+    lapDiffs: laps.map(x => lt != null ? x - lt : null),
+    predDiff: (pred != null && goal != null) ? pred - goal : null, heat: h};
 }
-function ranking(){
-  const total = S.race.totalLaps;
-  const list = S.runners.map(r => ({...r, ...stats(r.bib)}));
-  list.sort((a,b)=>
-    (b.finished - a.finished) ||
-    (a.finished ? a.finish - b.finish : (Math.min(b.count,total) - Math.min(a.count,total)) || ((a.last ?? Infinity) - (b.last ?? Infinity))) ||
-    bibCmp(a.bib,b.bib));
-  let n = 0;
-  list.forEach(r => { r.rank = r.count ? ++n : null; });
+function ranking(heatId, r=R()){
+  const list = r.entries.filter(e=>e.heatId===heatId).map(e=>({e, s:stats(e, r)}));
+  list.sort((a,b)=>(b.s.finished - a.s.finished) ||
+    (a.s.finished ? a.s.finish - b.s.finish : (b.s.count - a.s.count) || ((a.s.last ?? Infinity) - (b.s.last ?? Infinity))) ||
+    bibCmp(a.e.bib, b.e.bib));
+  let n = 0; list.forEach(x => x.rank = x.s.count ? ++n : null);
   return list;
 }
-// 1周の予想タイム：今回の平均 → 前回大会の平均 → 目標÷周回数
-function estLap(r, st){
-  if(st.count) return st.last / st.count;
-  const e = rosterGet(r.name);
-  if(e && e.prev && e.prev.avgLap) return e.prev.avgLap;
-  const tg = targetOf(r);
-  return tg ? tg / S.race.totalLaps : null;
-}
-function prevKey(r){ const e = rosterGet(r.name); return (e && e.prev && e.prev.avgLap) || Infinity; }
-function sortedRunners(){
-  const list = S.runners.map(r=>{
-    const st = stats(r.bib), est = estLap(r, st);
-    return {r, st, next: est == null ? Infinity : (st.count ? st.last : 0) + est};
+function sortedEntries(hid){
+  const r = R();
+  const list = r.entries.filter(e=>e.heatId===hid).map(e=>{
+    const s = stats(e), p = P(e.rid), prevAvg = p && p.prev && p.prev.avgLap;
+    const est = s.count ? s.avg : (prevAvg || s.lt);
+    return {e, s, next: est == null ? Infinity : (s.count ? s.last : 0) + est, prevK: prevAvg || Infinity};
   });
-  const by = U.sort==='bib' ? () => 0
-           : U.sort==='prev' ? (a,b) => prevKey(a.r) - prevKey(b.r)
-           : (a,b) => a.next - b.next;
-  return list.sort((a,b) => by(a,b) || bibCmp(a.r.bib, b.r.bib));
+  const by = U.sort==='bib' ? () => 0 : U.sort==='prev' ? (a,b)=>a.prevK - b.prevK : U.sort==='gc' ? (a,b)=>gcCmp(a.e,b.e) : (a,b)=>a.next - b.next;
+  return list.sort((a,b)=> by(a,b) || bibCmp(a.e.bib, b.e.bib));
+}
+function avatar(p, size){
+  if(p && p.photo) return `<img class="av" src="${p.photo}" alt="" style="width:${size}px;height:${size}px">`;
+  return `<span class="av" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.45)}px">${esc(((p&&p.name)||'?').slice(0,1))}</span>`;
+}
+const diffSpan = (d, label='') => d == null ? '' : `<span class="${d<=0?'good':'over'}">${label}${sgn(d)}</span>`;
+const remSpan = (goal, hid) => `<span class="rem" data-t="${goal}" data-h="${hid}"></span>`;
+function tickRem(){
+  document.querySelectorAll('.rem').forEach(s=>{
+    const r = +s.dataset.t - elapsedH(H(s.dataset.h));
+    s.textContent = r >= 0 ? '目標まで ' + fmt(r,false) : '目標 +' + fmt(-r,false) + ' 超過';
+    s.classList.toggle('over', r < 0);
+  });
 }
 
 // ---------- 周回記録 ----------
@@ -388,430 +497,633 @@ function say(text, cls='', restoreId=null){
     b.onclick = () => restoreLap(restoreId); m.appendChild(b);
   }
 }
-async function recordLap(rawBib){
-  const bib = String(rawBib).trim();
-  if(!bib) return;
-  const t = Date.now();
-  if(!S.race.startAt){ say('まだスタートしていません。','err'); return; }
-  if(S.race.endAt){ say('計測は終了しています（再開するには「計測再開」）。','err'); return; }
-  let r = S.runners.find(x=>x.bib===bib);
-  if(!r){
-    if(!await ask(`ゼッケン ${bib} は未登録です。登録して記録しますか？`)){ say(`ゼッケン ${bib}：記録しませんでした`,'err'); return; }
-    r = {bib, name:'', targetMs:null}; S.runners.push(r); S.runners.sort((a,b)=>bibCmp(a.bib,b.bib));
+async function recordLap(raw){
+  const bib = String(raw).trim(); if(!bib) return;
+  const t = Date.now(), r = R();
+  let e = r.entries.find(x=>x.bib===bib);
+  if(!e){
+    const h0 = curHeat();
+    if(!await ask(`ゼッケン ${bib} は出場登録されていません。${h0.name}に登録して記録しますか？`)){ say(`ゼッケン ${bib}：記録しませんでした`,'err'); return; }
+    const p = newPerson({bib}); DB.roster.push(p);
+    e = {rid:p.id, heatId:h0.id, ...snap(p)}; r.entries.push(e);
   }
-  const st = stats(bib);
-  const gap = (t - (S.race.startAt + (st.last || 0)))/1000;
-  if(st.count && S.race.dupSec > 0 && gap < S.race.dupSec &&
+  const h = H(e.heatId);
+  if(!h.startAt){ save(); render(); say(`${h.name}はまだスタートしていません`,'err'); return; }
+  if(h.endAt){ say(`${h.name}の計測は終了しています（再開するには「計測再開」）`,'err'); return; }
+  const s = stats(e);
+  const gap = (t - (h.startAt + (s.last || 0)))/1000;
+  if(s.count && r.dupSec > 0 && gap < r.dupSec &&
      !await ask(`ゼッケン ${bib} は ${gap.toFixed(1)} 秒前に記録されています。重複ではありませんか？\n記録する場合は OK。`)){
     say(`ゼッケン ${bib}：重複の可能性があるため記録しませんでした`,'err'); return;
   }
-  S.laps.push({id: t + '-' + Math.random().toString(36).slice(2,7), bib, t});
+  r.laps.push({id:uid(), rid:e.rid, t});
   save();
-  const ns = stats(bib), n = ns.count, total = S.race.totalLaps, lapMs = ns.laps[n-1];
-  const who = `No.${bib}${r.name?' '+r.name:''}`;
-  const tg = targetOf(r);
-  if(n === total){
-    let tx = `🏁 ${who} フィニッシュ！ 記録 ${fmt(ns.finish)}（最終ラップ ${fmt(lapMs)}）`;
-    if(tg != null){ const d = ns.finish - tg; tx += `　目標比 ${d<=0?'-':'+'}${fmt(Math.abs(d),false)}`; }
-    say(tx,'ok');
-  } else if(n > total){
-    say(`${who}　${n}周（ゴール後 +${n-total}周）　経過 ${fmt(ns.splits[n-1])}　ラップ ${fmt(lapMs)}`,'ok');
-  } else {
-    say(`${who}　${n}/${total}周　経過 ${fmt(ns.splits[n-1])}　ラップ ${fmt(lapMs)}`,'ok');
-  }
-  renderAll(bib);
+  const ns = stats(e), n = ns.count, lap = ns.laps[n-1], ld = ns.lapDiffs[n-1];
+  const who = `No.${e.bib||'-'}${e.name ? ' '+e.name : ''}`;
+  let tx = n === ns.total ? `🏁 ${who} ゴール！ 記録 ${fmt(ns.finish)}`
+         : n > ns.total ? `${who} ${n}周（ゴール後 +${n-ns.total}周）`
+         : `${who} ${n}/${ns.total}周 経過 ${fmt(ns.splits[n-1])}`;
+  tx += `　ラップ ${fmt(lap)}` + (ld != null ? `（1周目標比 ${sgn(ld)}）` : '');
+  if(n === ns.total && ns.goal != null) tx += `　ゴール目標比 ${sgn(ns.finish - ns.goal)}`;
+  else if(n < ns.total) tx += `　ゴール予想 ${fmt(ns.pred,false)}` + (ns.predDiff != null ? `（目標比 ${sgn(ns.predDiff)}）` : '');
+  if(h.id !== U.heatId) tx = `[${h.name}] ` + tx;
+  render(e.rid);
+  say(tx, 'ok');
 }
-function deleteLap(id){
-  const l = S.laps.find(x=>x.id===id); if(!l) return;
-  S.laps = S.laps.filter(x=>x!==l);
-  S.trash.unshift({...l, delAt: Date.now()}); S.trash = S.trash.slice(0,100);
-  save(); renderAll();
-  say(`ゼッケン ${l.bib}（${tod(l.t)}）の記録を取り消しました`, '', l.id);
+function cancelLap(id){
+  const l = R().laps.find(x=>x.id===id); if(!l || l.cancelAt) return;
+  l.cancelAt = Date.now(); save(); render();
+  const e = E(l.rid) || {};
+  say(`No.${e.bib||'-'} ${e.name||''}（${tod(l.t)}）の記録を取り消しました`, '', l.id);
 }
 function restoreLap(id){
-  const i = id ? S.trash.findIndex(x=>x.id===id) : 0;
-  if(i < 0 || !S.trash.length){ say('復活できる記録がありません','err'); return; }
-  const [l] = S.trash.splice(i,1); delete l.delAt;
-  S.laps.push(l); save(); renderAll(l.bib);
-  say(`ゼッケン ${l.bib}（${tod(l.t)}）の記録を復活しました`,'ok');
+  const r = R(); let l;
+  if(id) l = r.laps.find(x=>x.id===id);
+  else l = r.laps.filter(x=>x.cancelAt && (E(x.rid)||{}).heatId===U.heatId).sort((a,b)=>b.cancelAt - a.cancelAt)[0];
+  if(!l || !l.cancelAt){ say('復活できる記録がありません','err'); return; }
+  delete l.cancelAt; save(); render(l.rid);
+  const e = E(l.rid) || {};
+  say(`No.${e.bib||'-'} ${e.name||''}（${tod(l.t)}）の記録を復活しました`,'ok');
 }
 
-// ---------- 描画 ----------
-const remSpan = (tg, left=0, short=false) => `<span class="rem" data-t="${tg}" data-left="${left}"${short?' data-short="1"':''}></span>`;
-const diffSpan = (finish, tg, prefix='目標比 ') => { const d = finish - tg; return `<span class="${d<=0?'good':'over'}">${prefix}${d<=0?'-':'+'}${fmt(Math.abs(d),false)}</span>`; };
-function tickRem(){
-  const el = elapsed();
-  document.querySelectorAll('.rem').forEach(s=>{
-    const r = +s.dataset.t - el, left = +s.dataset.left || 0, short = !!s.dataset.short;
-    let t;
-    if(r >= 0){ t = (short ? 'あと ' : '目標まで ') + fmt(r,false); if(left > 0) t += `（1周 ${fmt(r/left,false)}）`; }
-    else t = (short ? '' : '目標 ') + '+' + fmt(-r,false) + ' 超過';
-    s.textContent = t; s.classList.toggle('over', r < 0);
-  });
+// ---------- 画面切り替え ----------
+const PAGE_NAMES = {menu:'', measure:'計測', people:'名簿・出場選手', heats:'出走組', results:'結果・出力', races:'大会一覧', settings:'大会設定'};
+function go(p){
+  page = p;
+  document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('on', s.id==='p-'+p));
+  window.scrollTo(0,0); render();
+  if(p==='measure') $('bibInput').focus();
 }
-function renderHeader(){
-  $('title').textContent = S.race.name || 'マラソン周回計測';
-  document.title = S.race.name ? S.race.name+' - 周回計測' : 'マラソン周回計測';
-  const started = !!S.race.startAt, ended = !!S.race.endAt;
-  $('startBtn').textContent = started ? (ended ? '計測再開' : '計測中') : 'スタート';
+function render(flash){
+  const r = R();
+  $('title').textContent = (r.name || '（大会名未設定）') + (r.datetime ? '　' + dtShow(r.datetime) : '');
+  $('menuBtn').style.display = page==='menu' ? 'none' : '';
+  $('pageName').textContent = PAGE_NAMES[page];
+  ({menu:renderMenu, measure:renderMeasure, people:renderPeople, heats:renderHeats, results:renderResults, races:renderRaces, settings:renderSettings})[page](flash);
+  tickRem();
+}
+
+// ---------- メニュー ----------
+function renderMenu(){
+  const r = R();
+  $('menuRace').textContent = r.name || '（大会名未設定）';
+  $('menuInfo').innerHTML = `${esc(dtShow(r.datetime))}　出場 ${r.entries.length} 名<br>` +
+    r.heats.map(h=>`<span class="chip ${h.endAt?'fin':h.startAt?'run':''}" style="margin:4px 4px 0 0">${esc(h.name)}：${heatStatus(h)}（${r.entries.filter(e=>e.heatId===h.id).length}名）</span>`).join('');
+}
+
+// ---------- 計測 ----------
+function renderMeasure(flash){
+  const r = R(), h = curHeat();
+  $('heatChips').innerHTML = r.heats.map(x=>`<button class="hc${x.id===h.id?' on':''}" data-heat="${x.id}">${esc(x.name)}<small>${heatStatus(x)}・${r.entries.filter(e=>e.heatId===x.id).length}名</small></button>`).join('');
+  const started = !!h.startAt, ended = !!h.endAt;
+  $('startBtn').textContent = started ? (ended ? '計測再開' : '計測中') : `${h.name} スタート`;
   $('startBtn').disabled = started && !ended;
   $('stopBtn').disabled = !started || ended;
   $('clock').classList.toggle('idle', !started || ended);
-  $('restoreBtn').disabled = !S.trash.length;
-}
-function renderTiles(flashBib){
-  const total = S.race.totalLaps, running = S.race.startAt && !S.race.endAt;
+  $('clock').textContent = fmtClock(elapsedH(h));
   $('sortSel').value = U.sort;
-  $('noRunners').style.display = S.runners.length ? 'none' : '';
-  $('tiles').innerHTML = sortedRunners().map(({r, st, next})=>{
-    const tg = targetOf(r), pct = Math.min(100, st.count/total*100);
-    const lp = st.finished
-      ? `🏁 ${fmt(st.finish,false)}<br>${st.count}周${st.extra ? ` <b class="ex">(+${st.extra})</b>` : ''}`
-      : `${st.count} / ${total}周`;
+  const list = sortedEntries(h.id);
+  $('noRunners').style.display = list.length ? 'none' : '';
+  $('tiles').innerHTML = list.map(({e, s})=>{
+    const pct = Math.min(100, s.count / s.total * 100);
+    let lp = s.finished ? `🏁 ${fmt(s.finish,false)}　${s.count}周${s.extra ? ` <span class="ex">(+${s.extra})</span>` : ''}` : `${s.count} / ${s.total}周`;
     let sub = '';
-    if(tg != null) sub += `<div class="tg">${st.finished ? diffSpan(st.finish, tg) : remSpan(tg)}</div>`;
-    if(running && U.sort==='next' && isFinite(next)) sub += `<div class="tg muted">次 予想 ${fmt(next,false)}</div>`;
-    return `<button class="tile${st.finished?' fin':''}${r.bib===flashBib?' flash':''}" data-bib="${esc(r.bib)}">
-      <div class="bib">${esc(r.bib)}</div><div class="nm">${esc(r.name)||'&nbsp;'}</div>
-      <div class="lp">${lp}</div>${sub}
+    if(s.count) sub += `<div class="sm">前周 ${fmt(s.laps[s.count-1],false)} ${diffSpan(s.lapDiffs[s.count-1])}</div>`;
+    if(s.finished){ if(s.goal != null) sub += `<div class="sm">${diffSpan(s.finish - s.goal, 'ゴール目標比 ')}</div>`; }
+    else {
+      if(s.count) sub += `<div class="sm">予想 ${fmt(s.pred,false)} ${diffSpan(s.predDiff)}</div>`;
+      if(s.goal != null) sub += `<div class="sm">${remSpan(s.goal, h.id)}</div>`;
+    }
+    return `<button class="tile${s.finished?' fin':''}${e.rid===flash?' flash':''}" data-rid="${e.rid}">
+      <div class="th">${avatar(P(e.rid) || e, 40)}<div style="min-width:0"><div class="bib">${esc(e.bib||'-')}</div><div class="nm">${esc(e.name)||'&nbsp;'}</div></div></div>
+      <div class="sm muted">${esc(gc(e))}</div><div class="lp">${lp}</div>${sub}
       <div class="bar"><i style="width:${pct}%"></i></div></button>`;
   }).join('');
-  if(flashBib) setTimeout(()=>{ const el=document.querySelector('.tile.flash'); el && el.classList.remove('flash'); }, 600);
-}
-function lapLabel(n){
-  const total = S.race.totalLaps;
-  return n < total ? String(n) : n === total ? n+' 🏁' : `${n} <span class="ex">(+${n-total})</span>`;
-}
-function renderLog(){
-  const names = Object.fromEntries(S.runners.map(r=>[r.bib,r.name]));
-  const recent = [...S.laps].sort((a,b)=>b.t-a.t).slice(0,30);
-  $('log').innerHTML = recent.map(l=>{
-    const st = stats(l.bib), i = S.laps.filter(x=>x.bib===l.bib && x.t<=l.t).length - 1;
-    return `<tr><td>${tod(l.t)}</td><td><b>${esc(l.bib)}</b></td><td>${esc(names[l.bib])}</td><td>${lapLabel(i+1)}</td>
-      <td>${fmt(st.splits[i])}</td><td>${fmt(st.laps[i])}</td><td><button class="x" data-del="${l.id}">取消</button></td></tr>`;
-  }).join('') || '<tr><td colspan="7" class="muted">まだ記録がありません</td></tr>';
-  $('trash').innerHTML = S.trash.slice(0,20).map(l=>`<tr><td>${tod(l.t)}</td><td><b>${esc(l.bib)}</b></td><td>${esc(names[l.bib])}</td>
-    <td>${tod(l.delAt)}</td><td><button class="rs" data-restore="${l.id}">⟲ 復活</button></td></tr>`).join('')
-    || '<tr><td colspan="5" class="muted">取り消した記録はありません</td></tr>';
-}
-function renderRunners(){
-  $('runnerCount').textContent = `（${S.runners.length}名）`;
-  $('runnerList').innerHTML = S.runners.map(r=>`<tr><td><b>${esc(r.bib)}</b></td>
-    <td><input data-name="${esc(r.bib)}" value="${esc(r.name)}" style="min-width:150px"></td>
-    <td><input class="tm" data-target="${esc(r.bib)}" value="${fmtH(r.targetMs)}" placeholder="${S.race.targetMs!=null?'共通 '+fmtH(S.race.targetMs):'なし'}"></td>
-    <td>${stats(r.bib).count}</td><td><button class="x" data-rm="${esc(r.bib)}">削除</button></td></tr>`).join('')
-    || '<tr><td colspan="5" class="muted">未登録（上の名簿から読み込むか、追加してください）</td></tr>';
-}
-const rosterSel = new Set(), rosterBib = {};
-function prevText(p){
-  if(!p) return '<span class="muted">-</span>';
-  const d = new Date(p.date).toLocaleDateString('ja-JP');
-  const main = p.finish != null ? `${fmt(p.finish,false)}` : `${p.count}周（途中）`;
-  return `${main} <span class="muted">平均 ${fmt(p.avgLap,false)}/周・${d}</span>`;
-}
-function renderRoster(){
-  $('rosterNames').innerHTML = R.map(e=>`<option value="${esc(e.name)}">`).join('');
-  $('rosterCount').textContent = `（${R.length}名）`;
-  const q = $('rosterSearch').value.trim();
-  const inRace = new Set(S.runners.map(r=>r.name).filter(Boolean));
-  const list = R.filter(e=> !q || e.name.includes(q) || String(e.bib||'').includes(q))
-                .sort((a,b)=> bibCmp(rosterBib[a.name] ?? a.bib ?? '', rosterBib[b.name] ?? b.bib ?? '') || a.name.localeCompare(b.name,'ja'));
-  $('rosterList').innerHTML = list.map(e=>{
-    const inr = inRace.has(e.name);
-    return `<tr><td><input type="checkbox" data-rsel="${esc(e.name)}" ${inr?'disabled':''} ${rosterSel.has(e.name)&&!inr?'checked':''}></td>
-      <td>${inr?'<span class="chip fin">出場登録済</span>':`<input data-rbib="${esc(e.name)}" value="${esc(rosterBib[e.name] ?? e.bib ?? '')}" style="width:80px">`}</td>
-      <td><b>${esc(e.name)}</b></td><td>${prevText(e.prev)}</td>
-      <td><input class="tm" data-rtarget="${esc(e.name)}" value="${fmtH(e.targetMs)}" placeholder="なし"></td>
-      <td><button class="x" data-rdel="${esc(e.name)}">名簿から削除</button></td></tr>`;
-  }).join('') || `<tr><td colspan="6" class="muted">${R.length ? '該当なし' : '名簿は空です。選手を登録すると自動で追加されます。'}</td></tr>`;
-}
-let openDetail = null;
-function renderRank(){
-  const km = S.race.lapKm, total = S.race.totalLaps;
-  $('rank').innerHTML = ranking().map(r=>{
-    const tg = targetOf(r);
-    const status = r.finished ? '<span class="chip fin">完走</span>' : r.count ? '<span class="chip">走行中</span>' : '<span class="chip">未通過</span>';
-    const time = r.finished ? `<b>${fmt(r.finish)}</b>` : fmt(r.last);
-    const cnt = r.finished ? `${r.count} / ${total}${r.extra?` <span class="ex">(+${r.extra})</span>`:''}` : `${r.count} / ${total}`;
-    const tcol = tg == null ? '-' : r.finished ? diffSpan(r.finish, tg, '') : remSpan(tg, total - r.count, true);
-    const dist = (r.finished ? total : r.count) * km;
-    let row = `<tr data-open="${esc(r.bib)}" style="cursor:pointer"><td>${r.rank??'-'}</td><td><b>${esc(r.bib)}</b></td><td>${esc(r.name)}</td>
-      <td>${cnt}</td><td>${status}</td><td>${time}</td><td>${tg==null?'-':fmtH(tg)}</td><td>${tcol}</td><td>${fmt(r.best)}</td>
-      <td>${pace(r.finished ? r.finish : r.last, dist)}</td></tr>`;
-    if(openDetail === r.bib){
-      row += `<tr class="detail"><td colspan="10">${r.count ? r.laps.map((l,i)=>
-        `<span class="chip" style="margin:2px">${i+1}周${i+1>total?'(+'+(i+1-total)+')':''} ${fmt(l)}（${fmt(r.splits[i])}）</span>`).join('') : '<span class="muted">記録なし</span>'}</td></tr>`;
+  if(flash) setTimeout(()=>{ const el = document.querySelector('.tile.flash'); el && el.classList.remove('flash'); }, 600);
+  // 直近の記録（取消は取り消し線、復活ボタン）
+  const laps = r.laps.filter(l=>{ const e = E(l.rid); return e && e.heatId===h.id; }).sort((a,b)=>b.t - a.t).slice(0,60);
+  const cache = {};
+  $('log').innerHTML = laps.map(l=>{
+    const e = E(l.rid), s = cache[l.rid] || (cache[l.rid] = stats(e));
+    if(l.cancelAt){
+      return `<tr class="cancelled"><td class="st">${tod(l.t)}</td><td class="st">${esc(e.bib)}</td><td class="st">${esc(e.name)}</td><td class="st">取消</td>
+        <td class="st">${fmt(l.t - h.startAt)}</td><td class="st">-</td><td></td><td><button class="rs" data-restore="${l.id}">⟲ 復活</button></td></tr>`;
     }
-    return row;
-  }).join('') || '<tr><td colspan="10" class="muted">選手が未登録です</td></tr>';
+    const i = r.laps.filter(x=>x.rid===l.rid && !x.cancelAt && x.t <= l.t).length - 1;
+    const n = i + 1, lbl = n < s.total ? n : n === s.total ? n+' 🏁' : `${n} <span class="ex">(+${n - s.total})</span>`;
+    return `<tr><td>${tod(l.t)}</td><td><b>${esc(e.bib)}</b></td><td>${esc(e.name)}</td><td>${lbl}</td>
+      <td>${fmt(s.splits[i])}</td><td>${fmt(s.laps[i])}</td><td>${diffSpan(s.lapDiffs[i]) || '-'}</td><td><button class="x" data-cancel="${l.id}">取消</button></td></tr>`;
+  }).join('') || '<tr><td colspan="8" class="muted">まだ記録がありません</td></tr>';
+  $('restoreBtn').disabled = !r.laps.some(l=>l.cancelAt && (E(l.rid)||{}).heatId===h.id);
 }
-function renderSetup(){
-  $('cfgName').value = S.race.name; $('cfgLaps').value = S.race.totalLaps;
-  $('cfgKm').value = S.race.lapKm; $('cfgDup').value = S.race.dupSec; $('cfgTarget').value = fmtH(S.race.targetMs);
-  $('totalKm').textContent = `総距離：${(S.race.totalLaps*S.race.lapKm).toFixed(3)} km`;
-}
-function renderHist(){
-  const h = readLS(HKEY) || [];
-  $('histList').innerHTML = h.map((x,i)=>`<tr><td>${new Date(x.savedAt).toLocaleString('ja-JP')}</td><td>${esc(x.data.race.name||'(無題)')}</td>
-    <td>${x.data.runners.length}</td><td><button class="b" data-hcsv="${i}">CSV</button> <button class="b" data-hload="${i}">読み込む</button> <button class="x" data-hdel="${i}">削除</button></td></tr>`).join('')
-    || '<tr><td colspan="4" class="muted">保存された大会はありません</td></tr>';
-}
-function renderAll(flashBib){ renderHeader(); renderTiles(flashBib); renderLog(); renderRunners(); renderRoster(); renderRank(); renderSetup(); renderHist(); tickRem(); }
 
-// ---------- CSV / ファイル ----------
-async function download(name, text, type){
-  // iPad等：共有メニュー（「ファイルに保存」・AirDrop・メール）で保存
+// ---------- 名簿 ----------
+function filteredPeople(){
+  const q = $('pSearch').value.trim(), g = $('pGrade').value, c = $('pCls').value, only = $('pOnly').checked;
+  return DB.roster.filter(p=>
+    (!q || (p.name||'').includes(q) || String(p.bib||'').includes(q)) &&
+    (!g || p.grade===g) && (!c || p.cls===c) && (!only || E(p.id)))
+    .sort((a,b)=> gcCmp(a,b) || bibCmp(a.bib,b.bib) || (a.name||'').localeCompare(b.name||'','ja'));
+}
+function fillSel(sel, values, allLabel, suffix){
+  const cur = sel.value;
+  sel.innerHTML = `<option value="">${allLabel}</option>` + values.map(v=>`<option value="${esc(v)}">${esc(v)}${suffix}</option>`).join('');
+  sel.value = values.includes(cur) ? cur : '';
+}
+function renderPeople(){
+  const r = R();
+  fillSel($('pGrade'), [...new Set(DB.roster.map(p=>p.grade).filter(Boolean))].sort(bibCmp), '全学年', '年');
+  fillSel($('pCls'), [...new Set(DB.roster.map(p=>p.cls).filter(Boolean))].sort(bibCmp), '全組', '組');
+  const list = filteredPeople();
+  $('pCount').textContent = `（${list.length} / ${DB.roster.length}名・出場 ${r.entries.length}名）`;
+  $('pList').innerHTML = list.map(p=>{
+    const e = E(p.id), h = e && H(e.heatId);
+    return `<div class="pi${selPerson===p.id?' sel':''}" data-pid="${p.id}">
+      <input type="checkbox" data-entry="${p.id}" ${e?'checked':''} aria-label="出場">
+      ${avatar(p, 36)}
+      <div class="pm"><b>${esc(p.name)||'（氏名未入力）'}</b><span class="muted">${esc(gc(p))}${p.bib?'　No.'+esc(p.bib):''}</span></div>
+      ${h ? `<span class="chip run">${esc(h.name)}</span>` : ''}</div>`;
+  }).join('') || `<p class="muted">${DB.roster.length ? '該当する人がいません' : '名簿は空です。「＋ 新しい人」か一括登録で追加してください。'}</p>`;
+  renderDetail();
+}
+function renderDetail(){
+  const p = P(selPerson), r = R();
+  if(!p){ $('pDetail').innerHTML = '<p class="muted">左の一覧から名前をタップすると、ここに内容が表示されます。</p>'; return; }
+  const e = E(p.id), ph = r.defLapMs != null ? fmtLapT(r.defLapMs) : (r.defGoalMs != null ? '自動' : 'なし');
+  const prev = p.prev ? `${p.prev.finish != null ? fmt(p.prev.finish,false) : p.prev.count+'周（途中）'}　平均 ${fmt(p.prev.avgLap,false)}/周　${esc(p.prev.race||'')} ${new Date(p.prev.date).toLocaleDateString('ja-JP')}` : 'なし';
+  $('pDetail').innerHTML = `
+    <div class="row" style="gap:14px">${avatar(p, 96)}
+      <div class="row" style="flex-direction:column;align-items:flex-start">
+        <button class="b" id="photoBtn">📷 写真を選ぶ・撮る</button>
+        ${p.photo ? '<button class="b" id="photoDel">写真を削除</button>' : ''}
+      </div></div>
+    <div class="form">
+      <label class="f" style="flex:1;min-width:180px">氏名<input data-pf="name" value="${esc(p.name)}"></label>
+      <label class="f">学年<input data-pf="grade" value="${esc(p.grade)}" style="width:80px" placeholder="例 3"></label>
+      <label class="f">組<input data-pf="cls" value="${esc(p.cls)}" style="width:80px" placeholder="例 2"></label>
+      <label class="f">ゼッケン<input data-pf="bib" value="${esc(p.bib)}" inputmode="numeric" style="width:100px"></label>
+    </div>
+    <div class="form">
+      <label class="f">目標周回数<input data-pf="targetLaps" type="number" min="1" value="${p.targetLaps ?? ''}" placeholder="既定 ${r.defLaps}" style="width:110px"></label>
+      <label class="f">ゴール目標（時:分）<input data-pf="goalMs" class="tm" value="${fmtH(p.goalMs)}" placeholder="${r.defGoalMs != null ? '既定 '+fmtH(r.defGoalMs) : 'なし'}"></label>
+      <label class="f">1周の目標（分:秒）<input data-pf="lapMs" class="tm" value="${fmtLapT(p.lapMs)}" placeholder="既定 ${ph}"></label>
+    </div>
+    <div class="entrybox row">
+      <label class="row" style="font-weight:600"><input type="checkbox" id="dEntry" ${e?'checked':''}> この大会に出場</label>
+      ${e ? `出走組 <select id="dHeat">${r.heats.map(h=>`<option value="${h.id}" ${h.id===e.heatId?'selected':''}>${esc(h.name)}</option>`).join('')}</select>` : ''}
+    </div>
+    <p class="muted">前回記録：${prev}</p>
+    <button class="x" id="pDel">名簿から削除</button>`;
+}
+async function toggleEntry(pid, on, heatId){
+  const r = R(), p = P(pid); if(!p) return false;
+  if(on){
+    if(E(pid)) return true;
+    if(p.bib && r.entries.some(x=>x.bib===String(p.bib))){ await info(`ゼッケン ${p.bib} は他の出場選手が使っています。ゼッケンを変更してください。`); return false; }
+    const hid = heatId || (H(U.heatId) ? U.heatId : r.heats[0].id);
+    r.entries.push({rid:pid, heatId:hid, ...snap(p)});
+  } else {
+    const n = r.laps.filter(l=>l.rid===pid).length;
+    if(n && !await ask(`${p.name||'この人'} には ${n} 件の記録があります。出場を取り消すと記録も削除されます。よろしいですか？`)) return false;
+    r.entries = r.entries.filter(x=>x.rid!==pid); r.laps = r.laps.filter(l=>l.rid!==pid);
+  }
+  save(); return true;
+}
+function syncEntry(p){ const e = E(p.id); if(e) Object.assign(e, snap(p)); }
+function loadPhoto(file){
+  return new Promise((res, rej)=>{
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const S = 160, c = document.createElement('canvas'); c.width = c.height = S;
+      const g = c.getContext('2d'), m = Math.min(img.width, img.height);
+      g.drawImage(img, (img.width-m)/2, (img.height-m)/2, m, m, 0, 0, S, S);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.8));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('画像を読み込めませんでした')); };
+    img.src = url;
+  });
+}
+
+// ---------- 出走組 ----------
+function renderHeats(){
+  const r = R();
+  $('heatList').innerHTML = r.heats.map(h=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)">
+    <input data-hname="${h.id}" value="${esc(h.name)}" style="width:140px">
+    <span class="chip ${h.endAt?'fin':h.startAt?'run':''}">${heatStatus(h)}</span>
+    <span class="muted">${r.entries.filter(e=>e.heatId===h.id).length}名${h.startAt ? '・スタート '+tod(h.startAt) : ''}</span>
+    <span style="flex:1"></span>
+    <button class="b" data-hreset="${h.id}" ${h.startAt?'':'disabled'}>計測をリセット</button>
+    <button class="x" data-hdel="${h.id}">削除</button></div>`).join('');
+  const opts = r.heats.map(h=>`<option value="${h.id}">${esc(h.name)}</option>`).join('');
+  $('moveHeatSel').innerHTML = opts;
+  const order = Object.fromEntries(r.heats.map((h,i)=>[h.id,i]));
+  const list = [...r.entries].sort((a,b)=>(order[a.heatId]-order[b.heatId]) || gcCmp(a,b) || bibCmp(a.bib,b.bib));
+  $('aCount').textContent = `（${list.length}名）`;
+  $('assign').innerHTML = list.map(e=>`<tr><td><input type="checkbox" data-asel="${e.rid}"></td>
+    <td><select data-aheat="${e.rid}">${r.heats.map(h=>`<option value="${h.id}" ${h.id===e.heatId?'selected':''}>${esc(h.name)}</option>`).join('')}</select></td>
+    <td><b>${esc(e.bib)}</b></td><td>${esc(gc(e))}</td><td>${esc(e.name)}</td><td>${r.laps.filter(l=>l.rid===e.rid && !l.cancelAt).length}</td></tr>`).join('')
+    || '<tr><td colspan="6" class="muted">出場選手がいません。「名簿・出場選手」でチェックを入れてください。</td></tr>';
+  $('aAll').checked = false;
+}
+async function moveEntries(rids, hid){
+  const r = R(), withLaps = rids.filter(id=>r.laps.some(l=>l.rid===id));
+  if(withLaps.length && !await ask(`${withLaps.length}名は記録があります。出走組を変えると、記録の経過時間は新しい組のスタート時刻から計算し直されます。よろしいですか？`)){ render(); return; }
+  rids.forEach(id=>{ const e = E(id); if(e) e.heatId = hid; });
+  save(); render();
+}
+
+// ---------- 結果 ----------
+function resHeats(){ const r = R(); return U.resHeat==='all' ? r.heats : r.heats.filter(h=>h.id===U.resHeat); }
+function defaultFileName(){
+  const r = R(), hs = resHeats();
+  return [r.name || '大会結果', (r.datetime||'').slice(0,10), U.resHeat!=='all' && hs[0] ? hs[0].name : ''].filter(Boolean).join('_');
+}
+function fileName(ext){
+  let n = ($('fileName').value.trim() || defaultFileName()).replace(/[\\/:*?"<>|]/g,'_');
+  return n.replace(new RegExp('\\.' + ext + '$', 'i'), '');
+}
+function goalCell(s){
+  if(s.finished) return s.goal != null ? diffSpan(s.finish - s.goal) : '-';
+  if(s.count) return `予想 ${fmt(s.pred,false)} ${diffSpan(s.predDiff)}`;
+  return '-';
+}
+function renderResults(){
+  const r = R();
+  $('resHeat').innerHTML = `<option value="all">全組</option>` + r.heats.map(h=>`<option value="${h.id}">${esc(h.name)}</option>`).join('');
+  if(U.resHeat!=='all' && !H(U.resHeat)) U.resHeat = 'all';
+  $('resHeat').value = U.resHeat;
+  $('withLaps').checked = !!U.withLaps;
+  if(document.activeElement !== $('fileName')) $('fileName').value = fileNameVal ?? defaultFileName();
+  $('resTables').innerHTML = resHeats().map(h=>{
+    const rows = ranking(h.id).map(({e, s, rank})=>{
+      const cnt = `${s.count} / ${s.total}${s.extra ? ` <span class="ex">(+${s.extra})</span>` : ''}`;
+      const status = s.finished ? '<span class="chip fin">ゴール</span>' : s.count ? '<span class="chip run">走行中</span>' : '<span class="chip">未通過</span>';
+      let row = `<tr data-open="${e.rid}" style="cursor:pointer"><td>${rank ?? '-'}</td><td><b>${esc(e.bib)}</b></td><td>${esc(gc(e))}</td>
+        <td><span class="row" style="gap:6px;flex-wrap:nowrap">${avatar(P(e.rid)||e, 24)}${esc(e.name)}</span></td><td>${cnt}</td><td>${status}</td>
+        <td>${s.finished ? '<b>'+fmt(s.finish)+'</b>' : fmt(s.last)}</td><td>${s.goal != null ? fmtH(s.goal) : '-'}</td><td>${goalCell(s)}</td>
+        <td>${fmtLapT(s.lt) || '-'}</td><td>${fmt(s.best)}</td><td>${pace(s.finished ? s.finish : s.last, (s.finished ? s.total : s.count) * r.lapKm)}</td></tr>`;
+      if(openDetail === e.rid) row += `<tr class="detail"><td colspan="12">${s.count ? s.laps.map((l,i)=>
+        `<span class="chip" style="margin:2px">${i+1}周 ${fmt(l)} ${diffSpan(s.lapDiffs[i])}（通過 ${fmt(s.splits[i])}）</span>`).join('') : '<span class="muted">記録なし</span>'}</td></tr>`;
+      return row;
+    }).join('') || '<tr><td colspan="12" class="muted">選手がいません</td></tr>';
+    return `<div class="card"><h2>${esc(h.name)} <span class="muted">${heatStatus(h)}${h.startAt ? '・スタート '+tod(h.startAt) : ''}</span></h2>
+      <div class="tw"><table><thead><tr><th>順位</th><th>ゼッケン</th><th>学年・組</th><th>氏名</th><th>周回</th><th>状態</th><th>記録 / 最終通過</th><th>ゴール目標</th><th>目標比 / 予想</th><th>1周目標</th><th>ベストラップ</th><th>平均ペース</th></tr></thead>
+      <tbody>${rows}</tbody></table></div></div>`;
+  }).join('');
+}
+function buildPrint(){
+  const r = R(), withLaps = $('withLaps').checked;
+  let html = `<h1>${esc(r.name || '大会結果')}</h1><div class="pm">日時：${esc(dtShow(r.datetime))}　1周：${r.lapKm} km　出力：${new Date().toLocaleString('ja-JP')}</div>`;
+  resHeats().forEach(h=>{
+    html += `<h2>${esc(h.name)}${h.startAt ? `　<span style="font-size:10pt;font-weight:400">スタート ${tod(h.startAt)}</span>` : ''}</h2>
+      <table><thead><tr><th>順位</th><th>ゼッケン</th><th>学年・組</th><th>氏名</th><th>周回</th><th>記録</th><th>ゴール目標</th><th>目標比</th><th>ベストラップ</th></tr></thead><tbody>`;
+    ranking(h.id).forEach(({e, s, rank})=>{
+      const d = s.finished && s.goal != null ? sgn(s.finish - s.goal) : (!s.finished && s.count ? '予想 ' + fmt(s.pred,false) : '');
+      html += `<tr><td>${rank ?? '-'}</td><td>${esc(e.bib)}</td><td>${esc(gc(e))}</td><td>${esc(e.name)}</td><td>${s.count}/${s.total}${s.extra?` (+${s.extra})`:''}</td>
+        <td>${s.finished ? fmt(s.finish) : (s.count ? '（途中）' + fmt(s.last) : '-')}</td><td>${s.goal != null ? fmtH(s.goal) : ''}</td><td>${d}</td><td>${fmt(s.best)}</td></tr>`;
+      if(withLaps && s.count) html += `<tr class="lapd"><td></td><td colspan="8">${s.laps.map((l,i)=>`${i+1}周 ${fmt(l)}${s.lapDiffs[i]!=null?'('+sgn(s.lapDiffs[i])+')':''}`).join('　')}</td></tr>`;
+    });
+    html += '</tbody></table>';
+  });
+  $('print').innerHTML = html;
+}
+
+// ---------- Excel（.xlsx）作成 ----------
+const CRC_T = (()=>{ const t = new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n] = c>>>0; } return t; })();
+function crc32(b){ let c = 0xFFFFFFFF; for(let i=0;i<b.length;i++) c = CRC_T[(c^b[i])&0xFF] ^ (c>>>8); return (c^0xFFFFFFFF)>>>0; }
+function zip(files){
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  for(const f of files){
+    const nm = enc.encode(f.name), data = enc.encode(f.data), crc = crc32(data), sz = data.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true);
+    h.setUint16(10,0,true); h.setUint16(12,0x21,true); h.setUint32(14,crc,true); h.setUint32(18,sz,true); h.setUint32(22,sz,true);
+    h.setUint16(26,nm.length,true); h.setUint16(28,0,true);
+    parts.push(new Uint8Array(h.buffer), nm, data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true);
+    c.setUint16(12,0,true); c.setUint16(14,0x21,true); c.setUint32(16,crc,true); c.setUint32(20,sz,true); c.setUint32(24,sz,true);
+    c.setUint16(28,nm.length,true); c.setUint32(42,off,true);
+    central.push(new Uint8Array(c.buffer), nm);
+    off += 30 + nm.length + sz;
+  }
+  const cd = central.reduce((a,b)=>a+b.length,0), end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true); end.setUint16(8,files.length,true); end.setUint16(10,files.length,true); end.setUint32(12,cd,true); end.setUint32(16,off,true);
+  return new Blob([...parts, ...central, new Uint8Array(end.buffer)], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const xesc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'');
+function colName(i){ let s = ''; i++; while(i){ const m = (i-1)%26; s = String.fromCharCode(65+m) + s; i = Math.floor((i-1)/26); } return s; }
+function sheetXml(rows, widths){
+  const body = rows.map((row, ri)=>`<row r="${ri+1}">` + row.map((cell, ci)=>{
+    if(cell == null || cell === '') return '';
+    const o = typeof cell === 'object' ? cell : {v:cell}, ref = colName(ci) + (ri+1), st = o.b ? ' s="1"' : '';
+    if(typeof o.v === 'number' && isFinite(o.v)) return `<c r="${ref}"${st}><v>${o.v}</v></c>`;
+    return `<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${xesc(o.v)}</t></is></c>`;
+  }).join('') + '</row>').join('');
+  const cols = widths ? '<cols>' + widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('') + '</cols>' : '';
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${cols}<sheetData>${body}</sheetData></worksheet>`;
+}
+function xlsx(sheets){
+  const files = [
+    {name:'[Content_Types].xml', data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`},
+    {name:'_rels/.rels', data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+    {name:'xl/workbook.xml', data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${xesc(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`},
+    {name:'xl/_rels/workbook.xml.rels', data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+    {name:'xl/styles.xml', data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="游ゴシック"/></font><font><b/><sz val="11"/><name val="游ゴシック"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`},
+    ...sheets.map((s,i)=>({name:`xl/worksheets/sheet${i+1}.xml`, data:sheetXml(s.rows, s.widths)}))
+  ];
+  return zip(files);
+}
+const numOr = v => /^\d+$/.test(String(v??'')) ? Number(v) : (v ?? '');
+function buildXlsx(){
+  const r = R(), heats = resHeats();
+  const all = heats.flatMap(h=>ranking(h.id).map(x=>({...x, h})));
+  const maxLaps = Math.max(0, ...all.map(x=>x.s.count));
+  const top = [[{v:r.name || '大会結果', b:1}], [`日時：${dtShow(r.datetime)}`], [`1周：${r.lapKm} km`], [`出力：${new Date().toLocaleString('ja-JP')}`], []];
+  const head = ['出走組','順位','ゼッケン','学年','組','氏名','周回','目標周回数','状態','記録/最終通過','ゴール目標','ゴール目標比','ゴール予想','1周目標','ベストラップ','平均ペース'];
+  for(let i=1;i<=maxLaps;i++) head.push(`${i}周ラップ`, `${i}周 目標比`);
+  const rows1 = [...top, head.map(v=>({v, b:1}))];
+  all.forEach(({e, s, rank, h})=>{
+    const row = [h.name, rank ?? '', numOr(e.bib), numOr(e.grade), numOr(e.cls), e.name, s.count, s.total,
+      s.finished ? (s.extra ? `ゴール(+${s.extra}周)` : 'ゴール') : s.count ? '途中' : '未通過',
+      s.finished ? fmt(s.finish) : fmt(s.last), s.goal != null ? fmtH(s.goal) : '',
+      s.finished && s.goal != null ? sgn(s.finish - s.goal) : (s.predDiff != null ? sgn(s.predDiff) + '（予想）' : ''),
+      !s.finished && s.count ? fmt(s.pred,false) : '', fmtLapT(s.lt), fmt(s.best), pace(s.finished ? s.finish : s.last, (s.finished ? s.total : s.count) * r.lapKm)];
+    for(let i=0;i<maxLaps;i++) row.push(s.laps[i] != null ? fmt(s.laps[i]) : '', s.lapDiffs[i] != null ? sgn(s.lapDiffs[i]) : '');
+    rows1.push(row);
+  });
+  const rows2 = [['出走組','ゼッケン','学年','組','氏名','周','通過','ラップ','1周目標','目標比','記録時刻'].map(v=>({v, b:1}))];
+  heats.forEach(h=>{
+    r.entries.filter(e=>e.heatId===h.id).sort((a,b)=>bibCmp(a.bib,b.bib)).forEach(e=>{
+      const s = stats(e);
+      s.laps.forEach((l,i)=> rows2.push([h.name, numOr(e.bib), numOr(e.grade), numOr(e.cls), e.name, i+1, fmt(s.splits[i]), fmt(l), fmtLapT(s.lt), s.lapDiffs[i] != null ? sgn(s.lapDiffs[i]) : '', tod(h.startAt + s.splits[i])]));
+    });
+  });
+  return xlsx([
+    {name:'順位', rows:rows1, widths:[10,6,8,6,6,16,6,10,12,14,11,13,11,9,11,11]},
+    {name:'ラップ詳細', rows:rows2, widths:[10,8,6,6,16,5,12,11,9,9,10]}
+  ]);
+}
+async function download(name, blob){
   try{
-    const file = new File([text], name, {type});
+    const file = new File([blob], name, {type: blob.type});
     if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:name}); return; }
   }catch(e){ if(e && e.name === 'AbortError') return; }
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([text],{type}));
-  a.download = name; document.body.appendChild(a); a.click();
-  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
-const csvCell = v => /[",\n]/.test(String(v??'')) ? '"'+String(v).replace(/"/g,'""')+'"' : String(v??'');
-const toCSV = rows => '﻿' + rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
-const fileBase = st => (st.race.name || 'marathon').replace(/[\\/:*?"<>|]/g,'_') + '_' + new Date().toISOString().slice(0,10);
-const sgn = d => (d<=0?'-':'+') + fmt(Math.abs(d),false);
 
-function rankCSV(){
-  const total = S.race.totalLaps, list = ranking();
-  const maxLaps = Math.max(total, ...list.map(r=>r.count));
-  const head = ['順位','ゼッケン','氏名','周回','ゴール後周回','状態','記録/最終通過','目標','目標比','ベストラップ','平均ペース'];
-  for(let i=1;i<=maxLaps;i++) head.push(`${i}周 通過`, `${i}周 ラップ`);
-  const rows = [head];
-  list.forEach(r=>{
-    const tg = targetOf(r), dist = (r.finished?total:r.count)*S.race.lapKm;
-    const row = [r.rank??'', r.bib, r.name, r.count, r.extra || '', r.finished?'完走':r.count?'途中':'未通過',
-      fmt(r.finished?r.finish:r.last), tg==null?'':fmtH(tg), (tg!=null && r.finished)?sgn(r.finish-tg):'',
-      fmt(r.best), pace(r.finished?r.finish:r.last, dist)];
-    for(let i=0;i<maxLaps;i++) row.push(r.splits[i]!=null?fmt(r.splits[i]):'', r.laps[i]!=null?fmt(r.laps[i]):'');
-    rows.push(row);
-  });
-  return toCSV(rows);
+// ---------- 大会一覧・設定 ----------
+function renderRaces(){
+  if(!$('nrDate').value) $('nrDate').value = dtLocal(Date.now());
+  const list = [...DB.races].sort((a,b)=>(b.datetime||'').localeCompare(a.datetime||''));
+  $('raceList').innerHTML = list.map(r=>`<tr><td>${esc(dtShow(r.datetime))}</td><td><b>${esc(r.name||'（無題）')}</b> ${r.id===DB.currentRaceId?'<span class="chip run">表示中</span>':''}</td>
+    <td>${r.heats.length}</td><td>${r.entries.length}</td><td>${r.laps.filter(l=>!l.cancelAt).length}</td>
+    <td><button class="b" data-ropen="${r.id}" ${r.id===DB.currentRaceId?'disabled':''}>開く</button> <button class="x" data-rdel="${r.id}">削除</button></td></tr>`).join('');
 }
-function lapCSV(){
-  const total = S.race.totalLaps, names = Object.fromEntries(S.runners.map(r=>[r.bib,r.name]));
-  const rows = [['記録時刻','ゼッケン','氏名','周回','ゴール後','経過','ラップ']];
-  const sorted = [...S.laps].sort((a,b)=>a.t-b.t), cnt = {}, prev = {};
-  sorted.forEach(l=>{
-    cnt[l.bib] = (cnt[l.bib]||0)+1;
-    const sp = l.t - S.race.startAt, lp = sp - (prev[l.bib]||0); prev[l.bib] = sp;
-    rows.push([new Date(l.t).toLocaleString('ja-JP'), l.bib, names[l.bib]||'', cnt[l.bib], cnt[l.bib]>total?'+'+(cnt[l.bib]-total):'', fmt(sp), fmt(lp)]);
-  });
-  return toCSV(rows);
+function renderSettings(){
+  const r = R();
+  $('cfgName').value = r.name; $('cfgDate').value = r.datetime || '';
+  $('cfgLaps').value = r.defLaps; $('cfgKm').value = r.lapKm; $('cfgDup').value = r.dupSec;
+  $('cfgGoal').value = fmtH(r.defGoalMs); $('cfgLap').value = fmtLapT(r.defLapMs);
 }
-function withState(st, fn){ const keep = S; S = normalize(st); try{ return fn(); } finally{ S = keep; } }
+function updatePrev(h){
+  const r = R();
+  r.entries.filter(e=>e.heatId===h.id).forEach(e=>{
+    const p = P(e.rid), s = stats(e); if(!p || !s.count) return;
+    const L = s.laps.slice(0, s.total);
+    p.prev = {date:h.startAt, race:r.name, avgLap:L.reduce((a,b)=>a+b,0)/L.length, finish:s.finish, count:s.count, total:s.total};
+  });
+}
 
 // ---------- イベント ----------
-$('tabs').addEventListener('click', e=>{
-  const t = e.target.dataset.t; if(!t) return;
-  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on', b.dataset.t===t));
-  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on', s.id===t));
-  if(t==='run') $('bibInput').focus();
-});
+$('menuBtn').onclick = () => go('menu');
+document.querySelector('.menu-grid').addEventListener('click', e=>{ const b = e.target.closest('[data-go]'); if(b) go(b.dataset.go); });
+
+// 計測
+$('heatChips').addEventListener('click', e=>{ const b = e.target.closest('[data-heat]'); if(!b) return; U.heatId = b.dataset.heat; saveU(); render(); });
 $('startBtn').onclick = async ()=>{
-  if(!S.race.startAt){
-    if(!S.runners.length && !await ask('選手が未登録ですがスタートしますか？')) return;
-    S.race.startAt = Date.now(); S.race.endAt = null; say('スタートしました！','ok');
-  } else if(S.race.endAt){
-    if(!await ask('計測を再開しますか？')) return;
-    S.race.endAt = null; say('計測を再開しました','ok');
-  }
-  save(); renderAll(); requestWake(); $('bibInput').focus();
+  const h = curHeat();
+  if(!h.startAt){ h.startAt = Date.now(); h.endAt = null; save(); render(); say(`${h.name} スタート！`,'ok'); }
+  else if(h.endAt){ if(!await ask(`${h.name}の計測を再開しますか？`)) return; h.endAt = null; save(); render(); say(`${h.name}の計測を再開しました`,'ok'); }
+  requestWake(); $('bibInput').focus();
 };
 $('stopBtn').onclick = async ()=>{
-  if(!await ask('計測を終了しますか？（後で再開できます）')) return;
-  S.race.endAt = Date.now(); save(); updateRosterFromRace(); renderAll(); say('計測を終了しました（名簿の前回記録を更新しました）');
+  const h = curHeat();
+  if(!await ask(`${h.name}の計測を終了しますか？（後で再開できます）`)) return;
+  h.endAt = Date.now(); updatePrev(h); save(); render(); say(`${h.name}の計測を終了しました`);
 };
-$('lapBtn').onclick = ()=>{ const v = $('bibInput').value; $('bibInput').value=''; recordLap(v).then(()=>$('bibInput').focus()); };
+$('lapBtn').onclick = ()=>{ const v = $('bibInput').value; $('bibInput').value = ''; recordLap(v).then(()=>$('bibInput').focus()); };
 $('bibInput').addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.isComposing){ e.preventDefault(); $('lapBtn').click(); } });
-$('tiles').addEventListener('click', e=>{ const b = e.target.closest('[data-bib]'); if(b) recordLap(b.dataset.bib); });
-$('log').addEventListener('click', e=>{ const id = e.target.dataset.del; if(id) deleteLap(id); });
-$('trash').addEventListener('click', e=>{ const id = e.target.dataset.restore; if(id) restoreLap(id); });
-$('undoBtn').onclick = ()=>{
-  if(!S.laps.length){ say('取り消す記録がありません','err'); return; }
-  deleteLap(S.laps.reduce((a,b)=> b.t>a.t ? b : a).id);
-};
-$('restoreBtn').onclick = ()=> restoreLap(null);
-$('sortSel').onchange = ()=>{ U.sort = $('sortSel').value; writeLS(UKEY, U); renderTiles(); tickRem(); };
-
-function addRunner(bib, name, targetMs){
-  bib = String(bib ?? '').trim(); name = String(name ?? '').trim(); if(!bib) return false;
-  const e = rosterGet(name);
-  if(targetMs == null && e) targetMs = e.targetMs ?? null;
-  let r = S.runners.find(x=>x.bib===bib);
-  if(r){ if(name) r.name = name; if(targetMs != null) r.targetMs = targetMs; }
-  else { r = {bib, name, targetMs: targetMs ?? null}; S.runners.push(r); }
-  if(r.name) rosterUpsert(r);
-  return true;
+$('tiles').addEventListener('click', e=>{ const b = e.target.closest('[data-rid]'); if(!b) return; const en = E(b.dataset.rid); if(en && en.bib) recordLap(en.bib); else recordLapRid(b.dataset.rid); });
+async function recordLapRid(rid){ // ゼッケン未設定の選手用
+  const r = R(), e = E(rid), h = H(e.heatId);
+  if(!h.startAt){ say(`${h.name}はまだスタートしていません`,'err'); return; }
+  if(h.endAt){ say(`${h.name}の計測は終了しています`,'err'); return; }
+  r.laps.push({id:uid(), rid, t:Date.now()}); save(); render(rid);
+  const s = stats(e); say(`${e.name||'（氏名なし）'} ${s.count}/${s.total}周 ラップ ${fmt(s.laps[s.count-1])}`,'ok');
 }
-$('addName').addEventListener('change', ()=>{
-  const e = rosterGet($('addName').value.trim()); if(!e) return;
-  if(!$('addBib').value && e.bib && !S.runners.some(r=>r.bib===e.bib)) $('addBib').value = e.bib;
-  if(!$('addTarget').value && e.targetMs != null) $('addTarget').value = fmtH(e.targetMs);
-});
-$('addBtn').onclick = async ()=>{
-  const bib = $('addBib').value.trim();
-  if(!bib){ $('addBib').focus(); return; }
-  const tg = parseTime($('addTarget').value);
-  if(tg === undefined){ await info('目標タイムの形式が正しくありません（例 3:30 / 0:45:00）'); return; }
-  if(S.runners.some(r=>r.bib===bib) && !await ask(`ゼッケン ${bib} は登録済みです。上書きしますか？`)) return;
-  addRunner(bib, $('addName').value, tg); S.runners.sort((a,b)=>bibCmp(a.bib,b.bib));
-  save(); renderAll(); $('addBib').value=''; $('addName').value=''; $('addTarget').value=''; $('addBib').focus();
+$('log').addEventListener('click', e=>{ const d = e.target.dataset; if(d.cancel) cancelLap(d.cancel); if(d.restore) restoreLap(d.restore); });
+$('undoBtn').onclick = ()=>{
+  const r = R(), act = r.laps.filter(l=>!l.cancelAt && (E(l.rid)||{}).heatId===U.heatId);
+  if(!act.length){ say('取り消す記録がありません','err'); return; }
+  cancelLap(act.reduce((a,b)=> b.t > a.t ? b : a).id);
 };
-['addName','addTarget'].forEach(id=> $(id).addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.isComposing) $('addBtn').click(); }));
-$('bulkBtn').onclick = async ()=>{
-  let n = 0, bad = 0;
-  $('bulk').value.split(/\r?\n/).forEach(line=>{
-    if(!line.trim()) return;
-    const [bib, name, tgs] = line.split(/\t|,/);
-    const tg = parseTime(tgs);
-    if(tg === undefined) bad++;
-    if(addRunner(bib, name, tg ?? null)) n++;
-  });
-  S.runners.sort((a,b)=>bibCmp(a.bib,b.bib)); save(); renderAll();
-  $('bulk').value=''; await info(`${n}名を登録しました` + (bad?`\n（目標タイムを読み取れなかった行が ${bad} 件あります）`:''));
-};
-$('runnerList').addEventListener('change', async e=>{
-  const d = e.target.dataset;
-  if(d.name != null){
-    const r = S.runners.find(x=>x.bib===d.name); if(!r) return;
-    r.name = e.target.value.trim(); if(r.name) rosterUpsert(r);
-  } else if(d.target != null){
-    const r = S.runners.find(x=>x.bib===d.target); if(!r) return;
-    const tg = parseTime(e.target.value);
-    if(tg === undefined){ await info('目標タイムの形式が正しくありません（例 3:30 / 0:45:00）'); e.target.value = fmtH(r.targetMs); return; }
-    r.targetMs = tg;
-    const en = rosterUpsert(r); if(en){ en.targetMs = tg; saveR(); }
-  } else return;
-  save(); renderAll();
-});
-$('runnerList').addEventListener('click', async e=>{
-  const bib = e.target.dataset.rm; if(bib==null) return;
-  const c = stats(bib).count;
-  if(!await ask(`ゼッケン ${bib} を今回の出場選手から削除しますか？（名簿には残ります）` + (c?`\n（${c}件の周回記録も削除されます）`:''))) return;
-  S.runners = S.runners.filter(r=>r.bib!==bib); S.laps = S.laps.filter(l=>l.bib!==bib); save(); renderAll();
-});
-// 名簿
-$('rosterSearch').addEventListener('input', renderRoster);
-$('rosterList').addEventListener('change', async e=>{
-  const d = e.target.dataset;
-  if(d.rsel != null){ e.target.checked ? rosterSel.add(d.rsel) : rosterSel.delete(d.rsel); }
-  else if(d.rbib != null){ rosterBib[d.rbib] = e.target.value.trim(); if(e.target.value.trim()){ rosterSel.add(d.rbib); renderRoster(); } }
-  else if(d.rtarget != null){
-    const en = rosterGet(d.rtarget); if(!en) return;
-    const tg = parseTime(e.target.value);
-    if(tg === undefined){ await info('目標タイムの形式が正しくありません（例 3:30 / 0:45:00）'); e.target.value = fmtH(en.targetMs); return; }
-    en.targetMs = tg; saveR();
-  }
-});
-$('rosterList').addEventListener('click', async e=>{
-  const name = e.target.dataset.rdel; if(name==null) return;
-  if(!await ask(`${name} さんを名簿から削除しますか？`)) return;
-  R = R.filter(x=>x.name!==name); rosterSel.delete(name); saveR(); renderRoster();
-});
-$('rosterAll').onclick = ()=>{
-  const boxes = [...document.querySelectorAll('#rosterList [data-rsel]:not(:disabled)')];
-  const allOn = boxes.length && boxes.every(b=>b.checked);
-  boxes.forEach(b=>{ allOn ? rosterSel.delete(b.dataset.rsel) : rosterSel.add(b.dataset.rsel); });
-  renderRoster();
-};
-$('rosterAdd').onclick = async ()=>{
-  if(!rosterSel.size){ await info('追加する人にチェックを入れてください'); return; }
-  let added = 0; const skipped = [];
-  for(const name of rosterSel){
-    const en = rosterGet(name); if(!en) continue;
-    if(S.runners.some(r=>r.name===name)) continue;
-    const bib = String(rosterBib[name] ?? en.bib ?? '').trim();
-    if(!bib){ skipped.push(`${name}（ゼッケン未入力）`); continue; }
-    const other = S.runners.find(r=>r.bib===bib);
-    if(other){ skipped.push(`${name}（ゼッケン ${bib} は ${other.name||'別の選手'} が使用中）`); continue; }
-    S.runners.push({bib, name, targetMs: en.targetMs ?? null}); en.bib = bib; added++;
-  }
-  S.runners.sort((a,b)=>bibCmp(a.bib,b.bib));
-  skipped.length || rosterSel.clear();
-  // 追加できた人は選択解除
-  S.runners.forEach(r=>{ rosterSel.delete(r.name); delete rosterBib[r.name]; });
-  save(); saveR(); renderAll();
-  await info(`${added}名を追加しました` + (skipped.length ? `\n\n追加できなかった人（ゼッケンを変更してください）：\n` + skipped.join('\n') : ''));
-};
-$('rank').addEventListener('click', e=>{
-  const tr = e.target.closest('[data-open]'); if(!tr) return;
-  openDetail = openDetail===tr.dataset.open ? null : tr.dataset.open; renderRank(); tickRem();
-});
-$('csvBtn').onclick = ()=> download(fileBase(S)+'_順位.csv', rankCSV(), 'text/csv');
-$('csvLapBtn').onclick = ()=> download(fileBase(S)+'_ラップ.csv', lapCSV(), 'text/csv');
-$('printBtn').onclick = ()=> window.print();
+$('restoreBtn').onclick = () => restoreLap(null);
+$('sortSel').onchange = ()=>{ U.sort = $('sortSel').value; saveU(); render(); };
 
-['cfgName','cfgLaps','cfgKm','cfgDup','cfgTarget'].forEach(id=> $(id).addEventListener('change', async ()=>{
+// 名簿
+$('pSearch').addEventListener('input', renderPeople);
+['pGrade','pCls','pOnly'].forEach(id=> $(id).addEventListener('change', renderPeople));
+$('pList').addEventListener('click', async e=>{
+  const cb = e.target.closest('[data-entry]');
+  if(cb){ const ok = await toggleEntry(cb.dataset.entry, cb.checked); if(!ok) cb.checked = !cb.checked; selPerson = cb.dataset.entry; renderPeople(); return; }
+  const it = e.target.closest('[data-pid]'); if(!it) return;
+  selPerson = it.dataset.pid; renderPeople();
+  if(window.innerWidth <= 760) $('pDetail').scrollIntoView({behavior:'smooth'});
+});
+$('pNew').onclick = ()=>{
+  const p = newPerson({grade:$('pGrade').value, cls:$('pCls').value}); DB.roster.push(p); selPerson = p.id; save();
+  $('pSearch').value = ''; $('pOnly').checked = false; renderPeople();
+  const n = document.querySelector('[data-pf="name"]'); if(n){ n.focus(); n.scrollIntoView({block:'center'}); }
+};
+$('pAll').onclick = async ()=>{
+  const list = filteredPeople().filter(p=>!E(p.id)); let n = 0; const ng = [];
+  for(const p of list){
+    if(p.bib && R().entries.some(x=>x.bib===String(p.bib))){ ng.push(`${p.name}（ゼッケン ${p.bib} 重複）`); continue; }
+    await toggleEntry(p.id, true); n++;
+  }
+  renderPeople(); await info(`${n}名を出場登録しました` + (ng.length ? '\n\n登録できなかった人：\n' + ng.join('\n') : ''));
+};
+$('pDetail').addEventListener('change', async e=>{
+  const p = P(selPerson); if(!p) return;
+  const f = e.target.dataset.pf, v = e.target.value;
+  if(f){
+    if(f==='name') p.name = v.trim();
+    else if(f==='grade') p.grade = norm(v,'年');
+    else if(f==='cls') p.cls = norm(v,'組');
+    else if(f==='bib'){
+      const b = v.trim(), other = R().entries.find(x=>x.bib===b && x.rid!==p.id);
+      if(b && other){ await info(`ゼッケン ${b} は ${other.name||'他の選手'} が使っています。`); e.target.value = p.bib; return; }
+      p.bib = b;
+    }
+    else if(f==='targetLaps'){ const n = parseInt(v,10); p.targetLaps = n >= 1 ? n : null; }
+    else if(f==='goalMs'){ const t = parseGoal(v); if(t === undefined){ await info('ゴール目標は「時:分」で入力してください（例 0:20 → 20分、3:30 → 3時間30分）'); e.target.value = fmtH(p.goalMs); return; } p.goalMs = t; }
+    else if(f==='lapMs'){ const t = parseLap(v); if(t === undefined){ await info('1周の目標は「分:秒」で入力してください（例 4:30 → 4分30秒）'); e.target.value = fmtLapT(p.lapMs); return; } p.lapMs = t; }
+    syncEntry(p); save(); renderPeople(); return;
+  }
+  if(e.target.id==='dEntry'){ const ok = await toggleEntry(p.id, e.target.checked); if(!ok) e.target.checked = !e.target.checked; renderPeople(); }
+  if(e.target.id==='dHeat'){ await moveEntries([p.id], v); }
+});
+$('pDetail').addEventListener('click', async e=>{
+  const p = P(selPerson); if(!p) return;
+  if(e.target.id==='photoBtn') $('photoFile').click();
+  if(e.target.id==='photoDel'){ p.photo = null; save(); renderPeople(); }
+  if(e.target.id==='pDel'){
+    const en = E(p.id), hasLaps = en && R().laps.some(l=>l.rid===p.id);
+    if(!await ask(`${p.name||'この人'} を名簿から削除しますか？` + (hasLaps ? '\n（この大会の記録は残ります）' : ''))) return;
+    if(en && !hasLaps) R().entries = R().entries.filter(x=>x.rid!==p.id);
+    DB.roster = DB.roster.filter(x=>x.id!==p.id); selPerson = null; save(); renderPeople();
+  }
+});
+$('photoFile').onchange = async e=>{
+  const f = e.target.files[0]; e.target.value = ''; const p = P(selPerson); if(!f || !p) return;
+  try{
+    const old = p.photo; p.photo = await loadPhoto(f);
+    if(!save()) p.photo = old;
+    renderPeople();
+  }catch(err){ await info(err.message); }
+};
+$('bulkBtn').onclick = async ()=>{
+  let n = 0; const bad = [];
+  for(const line of $('bulk').value.split(/\r?\n/)){
+    if(!line.trim()) continue;
+    const [name, grade, cls, bib, laps, goal, lap] = line.split(/\t|,/).map(x=>(x||'').trim());
+    if(!name){ bad.push(line + '（氏名なし）'); continue; }
+    const g = norm(grade,'年'), c = norm(cls,'組');
+    let p = DB.roster.find(x=>x.name===name && x.grade===g && x.cls===c);
+    if(!p){ p = newPerson({name, grade:g, cls:c}); DB.roster.push(p); }
+    if(bib) p.bib = bib;
+    if(laps && parseInt(laps,10) >= 1) p.targetLaps = parseInt(laps,10);
+    const gt = parseGoal(goal), lt = parseLap(lap);
+    if(goal){ if(gt === undefined) bad.push(`${name}（ゴール目標「${goal}」）`); else p.goalMs = gt; }
+    if(lap){ if(lt === undefined) bad.push(`${name}（1周目標「${lap}」）`); else p.lapMs = lt; }
+    syncEntry(p);
+    if($('bulkEntry').checked && !E(p.id)){
+      if(p.bib && R().entries.some(x=>x.bib===String(p.bib))) bad.push(`${name}（ゼッケン ${p.bib} 重複のため出場登録せず）`);
+      else R().entries.push({rid:p.id, heatId:curHeat().id, ...snap(p)});
+    }
+    n++;
+  }
+  save(); $('bulk').value = ''; renderPeople();
+  await info(`${n}名を登録しました` + (bad.length ? '\n\n確認が必要な行：\n' + bad.join('\n') : ''));
+};
+
+// 出走組
+$('addHeatBtn').onclick = ()=>{ const r = R(); r.heats.push({id:uid(), name:`${r.heats.length+1}組`, startAt:null, endAt:null}); save(); render(); };
+$('heatList').addEventListener('change', e=>{ const id = e.target.dataset.hname; if(!id) return; const h = H(id); if(h){ h.name = e.target.value.trim() || h.name; save(); render(); } });
+$('heatList').addEventListener('click', async e=>{
+  const r = R(), d = e.target.dataset;
+  if(d.hreset){
+    const h = H(d.hreset), rids = r.entries.filter(x=>x.heatId===h.id).map(x=>x.rid);
+    if(!await ask(`${h.name}のスタート時刻と記録（${r.laps.filter(l=>rids.includes(l.rid)).length}件）をすべて消去しますか？`)) return;
+    h.startAt = null; h.endAt = null; r.laps = r.laps.filter(l=>!rids.includes(l.rid)); save(); render();
+  }
+  if(d.hdel){
+    if(r.heats.length === 1){ await info('出走組は最低1つ必要です'); return; }
+    const h = H(d.hdel), rids = r.entries.filter(x=>x.heatId===h.id).map(x=>x.rid);
+    if(r.laps.some(l=>rids.includes(l.rid))){ await info(`${h.name}には記録があるため削除できません。先に「計測をリセット」してください。`); return; }
+    const to = r.heats.find(x=>x.id!==h.id);
+    if(!await ask(`${h.name}を削除しますか？` + (rids.length ? `\n（${rids.length}名は ${to.name} に移動します）` : ''))) return;
+    rids.forEach(id=>{ E(id).heatId = to.id; }); r.heats = r.heats.filter(x=>x.id!==h.id); save(); render();
+  }
+});
+$('assign').addEventListener('change', e=>{ const rid = e.target.dataset.aheat; if(rid) moveEntries([rid], e.target.value); });
+$('aAll').onchange = ()=> document.querySelectorAll('[data-asel]').forEach(c=>c.checked = $('aAll').checked);
+$('moveHeatBtn').onclick = async ()=>{
+  const rids = [...document.querySelectorAll('[data-asel]:checked')].map(c=>c.dataset.asel);
+  if(!rids.length){ await info('移動する人にチェックを入れてください'); return; }
+  await moveEntries(rids, $('moveHeatSel').value);
+};
+
+// 結果
+$('resHeat').onchange = ()=>{ U.resHeat = $('resHeat').value; saveU(); fileNameVal = null; render(); };
+$('withLaps').onchange = ()=>{ U.withLaps = $('withLaps').checked; saveU(); };
+$('fileName').addEventListener('input', ()=>{ fileNameVal = $('fileName').value; });
+$('resTables').addEventListener('click', e=>{ const tr = e.target.closest('[data-open]'); if(!tr) return; openDetail = openDetail===tr.dataset.open ? null : tr.dataset.open; render(); });
+$('pdfBtn').onclick = ()=>{
+  buildPrint();
+  const old = document.title; document.title = fileName('pdf');
+  const restore = () => { document.title = old; window.removeEventListener('afterprint', restore); };
+  window.addEventListener('afterprint', restore); setTimeout(restore, 60000);
+  window.print();
+};
+$('xlsxBtn').onclick = ()=> download(fileName('xlsx') + '.xlsx', buildXlsx());
+
+// 大会一覧
+$('nrBtn').onclick = async ()=>{
+  const cur = R(), name = $('nrName').value.trim();
+  if(!name){ await info('大会名を入力してください'); $('nrName').focus(); return; }
+  const r = newRace({name, datetime:$('nrDate').value || dtLocal(Date.now()), lapKm:cur.lapKm, defLaps:cur.defLaps, defGoalMs:cur.defGoalMs, defLapMs:cur.defLapMs, dupSec:cur.dupSec});
+  const map = {};
+  if($('nrHeats').checked) r.heats = cur.heats.map(h=>{ const n = {id:uid(), name:h.name, startAt:null, endAt:null}; map[h.id] = n.id; return n; });
+  if($('nrEntries').checked) cur.entries.forEach(e=>{ const p = P(e.rid); r.entries.push({...e, ...(p ? snap(p) : {}), heatId: map[e.heatId] || r.heats[0].id}); });
+  DB.races.push(r); DB.currentRaceId = r.id; U.heatId = null; fileNameVal = null; save(); saveU();
+  $('nrName').value = ''; $('nrDate').value = '';
+  await info(`「${name}」を作成しました`); go('menu');
+};
+$('raceList').addEventListener('click', async e=>{
+  const d = e.target.dataset;
+  if(d.ropen){ DB.currentRaceId = d.ropen; U.heatId = null; fileNameVal = null; openDetail = null; save(); saveU(); go('menu'); }
+  if(d.rdel){
+    const r = DB.races.find(x=>x.id===d.rdel);
+    if(!await ask(`「${r.name||'（無題）'}」（${dtShow(r.datetime)}）を削除しますか？\n記録 ${r.laps.length} 件も削除され、元に戻せません。`)) return;
+    DB.races = DB.races.filter(x=>x.id!==r.id);
+    if(!DB.races.length) DB.races.push(newRace());
+    if(DB.currentRaceId === r.id){ DB.currentRaceId = DB.races[0].id; U.heatId = null; }
+    save(); render();
+  }
+});
+
+// 大会設定
+['cfgName','cfgDate','cfgLaps','cfgKm','cfgDup','cfgGoal','cfgLap'].forEach(id=> $(id).addEventListener('change', async ()=>{
+  const r = R();
+  r.name = $('cfgName').value.trim(); r.datetime = $('cfgDate').value || r.datetime;
   const laps = parseInt($('cfgLaps').value,10), km = parseFloat($('cfgKm').value), dup = parseFloat($('cfgDup').value);
-  const tg = parseTime($('cfgTarget').value);
-  if(tg === undefined){ await info('目標タイムの形式が正しくありません（例 4:00 / 0:45:00）'); }
-  else S.race.targetMs = tg;
-  S.race.name = $('cfgName').value.trim();
-  if(laps>=1) S.race.totalLaps = laps;
-  if(km>=0) S.race.lapKm = km;
-  if(dup>=0) S.race.dupSec = dup;
-  save(); renderAll();
+  if(laps >= 1) r.defLaps = laps;
+  if(km >= 0) r.lapKm = km;
+  if(dup >= 0) r.dupSec = dup;
+  const g = parseGoal($('cfgGoal').value), l = parseLap($('cfgLap').value);
+  if(g === undefined) await info('ゴール目標は「時:分」で入力してください（例 0:20）'); else r.defGoalMs = g;
+  if(l === undefined) await info('1周の目標は「分:秒」で入力してください（例 4:00）'); else r.defLapMs = l;
+  fileNameVal = null; save(); render();
 }));
-$('exportBtn').onclick = ()=> download(fileBase(S)+'.json', JSON.stringify({...S, roster:R},null,1), 'application/json');
+$('exportBtn').onclick = ()=>{
+  const d = new Date(), name = `周回計測バックアップ_${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}.json`;
+  download(name, new Blob([JSON.stringify(DB)], {type:'application/json'}));
+};
 $('importFile').onchange = async e=>{
-  const f = e.target.files[0]; e.target.value=''; if(!f) return;
+  const f = e.target.files[0]; e.target.value = ''; if(!f) return;
   try{
     const d = JSON.parse(await f.text());
-    if(!validState(d)) throw new Error('形式が正しくありません');
-    if(!await ask('現在の大会データを読み込んだデータで置き換えますか？（名簿は統合されます）')) return;
-    if(Array.isArray(d.roster)){
-      d.roster.forEach(x=>{ if(!x || !x.name) return; const i = R.findIndex(y=>y.name===x.name); i>=0 ? R[i] = x : R.push(x); });
-      saveR();
-    }
-    delete d.roster;
-    S = normalize(d); save(); renderAll(); await info('読み込みました');
-  }catch(err){ await info('読み込みに失敗しました：'+err.message); }
+    if(!d || !Array.isArray(d.races) || !Array.isArray(d.roster)) throw new Error('このアプリのバックアップファイルではありません');
+    if(!await ask(`バックアップ（大会 ${d.races.length} 件・名簿 ${d.roster.length} 名）で、この端末のデータを置き換えますか？`)) return;
+    DB = d; if(!DB.races.length) DB.races.push(newRace());
+    if(!DB.races.some(r=>r.id===DB.currentRaceId)) DB.currentRaceId = DB.races[0].id;
+    U.heatId = null; save(); await info('復元しました'); go('menu');
+  }catch(err){ await info('復元できませんでした：' + err.message); }
 };
-$('clearLapsBtn').onclick = async ()=>{
-  if(!await ask('計測記録とスタート時刻を消去します（選手・設定は残ります）。よろしいですか？')) return;
-  updateRosterFromRace();
-  S.laps = []; S.trash = []; S.race.startAt = null; S.race.endAt = null; save(); renderAll(); say('計測記録を消去しました');
+$('clearRaceBtn').onclick = async ()=>{
+  const r = R();
+  if(!await ask(`「${r.name||'この大会'}」の全出走組のスタート時刻と記録（${r.laps.length}件）を消去しますか？（出場選手と設定は残ります）`)) return;
+  r.laps = []; r.heats.forEach(h=>{ h.startAt = null; h.endAt = null; }); save(); render();
 };
-$('resetBtn').onclick = async ()=>{
-  if(!await ask('新しい大会を始めます。現在の記録・出場選手は消去されます（名簿と前回記録は残ります）。\n履歴に保存していない場合は先に「履歴」タブで保存してください。よろしいですか？')) return;
-  updateRosterFromRace();
-  const keep = {totalLaps:S.race.totalLaps, lapKm:S.race.lapKm, dupSec:S.race.dupSec, targetMs:S.race.targetMs};
-  S = newState(); Object.assign(S.race, keep); save(); renderAll(); say('新しい大会を開始できます。「選手」タブの名簿から出場選手を読み込んでください。');
-};
-$('archiveBtn').onclick = async ()=>{
-  updateRosterFromRace();
-  const h = readLS(HKEY) || [];
-  h.unshift({savedAt: Date.now(), data: JSON.parse(JSON.stringify(S))});
-  if(writeLS(HKEY, h)){ renderAll(); await info('履歴に保存しました'); } else await info('保存に失敗しました。JSON書き出しをご利用ください。');
-};
-$('histList').addEventListener('click', async e=>{
-  const h = readLS(HKEY) || [], d = e.target.dataset;
-  if(d.hcsv!=null){ const st = h[+d.hcsv].data; download(fileBase(st)+'_順位.csv', withState(st, rankCSV), 'text/csv'); }
-  if(d.hload!=null){
-    if(!await ask('この大会を現在のデータとして読み込みますか？（現在のデータは置き換わります）')) return;
-    S = normalize(JSON.parse(JSON.stringify(h[+d.hload].data))); save(); renderAll(); await info('読み込みました');
-  }
-  if(d.hdel!=null){ if(!await ask('この履歴を削除しますか？')) return; h.splice(+d.hdel,1); writeLS(HKEY,h); renderHist(); }
-});
 
-// 計測中は画面スリープを防止（対応ブラウザのみ）
-let wake = null;
-async function requestWake(){
-  try{ if('wakeLock' in navigator && S.race.startAt && !S.race.endAt && !wake){ wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release',()=>{wake=null;}); } }catch(e){}
-}
-document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') requestWake(); });
-
-// 既存の出場選手を名簿へ取り込み（旧バージョンからの移行）
-S.runners.forEach(r=>{ if(r.name && !rosterGet(r.name)) rosterUpsert(r); });
-
-// オフライン対応の状態表示
+// ---------- オフライン・画面スリープ防止 ----------
 async function checkOffline(){
   const el = $('offline');
-  if(!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)){ el.textContent = ''; el.style.display = 'none'; return; }
+  if(!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)){ el.style.display = 'none'; return; }
   try{
     const ok = navigator.serviceWorker.controller && await caches.match('./index.html', {ignoreSearch:true, ignoreVary:true});
     el.textContent = ok ? '✓ オフライン可' : 'オフライン準備中…';
@@ -824,12 +1136,19 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   navigator.serviceWorker.addEventListener('controllerchange', checkOffline);
 }
 checkOffline();
-// ブラウザに保存領域の永続化を依頼（自動削除されにくくする）
 try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
+let wake = null;
+async function requestWake(){
+  try{ if('wakeLock' in navigator && !wake && R().heats.some(h=>h.startAt && !h.endAt)){ wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release',()=>{ wake = null; }); } }catch(e){}
+}
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') requestWake(); });
 
 let tick = 0;
-setInterval(()=>{ $('clock').textContent = fmtClock(elapsed()); if(++tick % 5 === 0) tickRem(); }, 100);
-renderAll(); requestWake(); $('bibInput').focus();
+setInterval(()=>{
+  if(page === 'measure') $('clock').textContent = fmtClock(elapsedH(curHeat()));
+  if(++tick % 5 === 0) tickRem();
+}, 100);
+go('menu'); requestWake();
 })();
 </script>
 </body>

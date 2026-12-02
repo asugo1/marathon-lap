@@ -1,5 +1,5 @@
 // オフライン用キャッシュ。アプリを更新したら VERSION を変える
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'marathon-lap-' + VERSION;
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
